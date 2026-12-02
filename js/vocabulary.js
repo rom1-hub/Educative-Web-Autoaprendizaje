@@ -294,7 +294,7 @@
     return '<div class="vocabulary-scene-intro"><p>Selecciona un número de la imagen o una palabra de la columna.</p><span>18 espacios interactivos</span></div>' +
       '<div class="vocabulary-scene-layout"><div class="vocabulary-scene-visual">' +
       '<div class="vocabulary-house-scene">' +
-      '<img class="vocabulary-house-image" src="assets/images/casa-interactiva-moderna.webp.png" alt="Casa moderna en corte con ático, dormitorio, baño, salón, comedor, cocina, sótano, garaje y jardín" width="1536" height="1024" loading="lazy" decoding="async">' +
+      '<img class="vocabulary-house-image" src="assets/images/casa-interactiva-moderna.webp" alt="Casa moderna en corte con ático, dormitorio, baño, salón, comedor, cocina, sótano, garaje y jardín" width="1536" height="1024" loading="lazy" decoding="async">' +
       '<svg class="scene-hotspot-overlay" viewBox="0 0 900 600" preserveAspectRatio="none" role="group" aria-label="Zonas interactivas de la casa">' +
       svgHotspots + '</svg></div>' + floatingCard + '</div>' +
       '<aside class="vocabulary-scene-sidebar" aria-label="Vocabulario de la casa"><h3>Vocabulario <span>18 términos</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
@@ -368,7 +368,7 @@
     return '<div class="vocabulary-scene-intro"><p>Selecciona un número de la imagen o una palabra de la columna.</p><span>25 términos interactivos</span></div>' +
       '<div class="vocabulary-scene-layout"><div class="vocabulary-scene-visual">' +
       '<div class="vocabulary-house-scene vocabulary-living-room-scene">' +
-      '<img class="vocabulary-house-image" src="assets/images/Salón moderno cálido con chimenea.png" alt="Salón moderno y cálido con sofá, sillón, mesa, televisión, estanterías, chimenea y decoración" width="1671" height="941" loading="lazy" decoding="async">' +
+      '<img class="vocabulary-house-image" src="assets/images/Salón moderno cálido con chimenea.webp" alt="Salón moderno y cálido con sofá, sillón, mesa, televisión, estanterías, chimenea y decoración" width="1671" height="941" loading="lazy" decoding="async">' +
       '<svg class="scene-hotspot-overlay" viewBox="0 0 1671 941" preserveAspectRatio="none" role="group" aria-label="Vocabulario interactivo del salón">' +
       fanIllustration + svgHotspots + '</svg></div>' + floatingCard + '</div>' +
       '<aside class="vocabulary-scene-sidebar" aria-label="Vocabulario del salón"><h3>Vocabulario <span>25 términos</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
@@ -434,7 +434,7 @@
     return '<div class="vocabulary-scene-intro"><p>Selecciona un número de la imagen o una palabra de la columna.</p><span>25 términos interactivos</span></div>' +
       '<div class="vocabulary-scene-layout"><div class="vocabulary-scene-visual">' +
       '<div class="vocabulary-house-scene vocabulary-personal-scene">' +
-      '<img class="vocabulary-house-image" src="assets/images/Bodegón cálido de objetos cotidianos.png" alt="Objetos personales y cotidianos organizados sobre una mesa: cartera, pañuelos, llaves, gafas, reloj, teléfono, cargador, bolsos, bolígrafo, libreta, espejo, cepillo, peine, botellas y paquetes" width="1602" height="982" loading="lazy" decoding="async">' +
+      '<img class="vocabulary-house-image" src="assets/images/Bodegón cálido de objetos cotidianos.webp" alt="Objetos personales y cotidianos organizados sobre una mesa: cartera, pañuelos, llaves, gafas, reloj, teléfono, cargador, bolsos, bolígrafo, libreta, espejo, cepillo, peine, botellas y paquetes" width="1602" height="982" loading="lazy" decoding="async">' +
       '<svg class="scene-hotspot-overlay" viewBox="0 0 1602 982" preserveAspectRatio="none" role="group" aria-label="Vocabulario interactivo de objetos personales y cotidianos">' +
       svgHotspots + '</svg></div>' + floatingCard + '</div>' +
       '<aside class="vocabulary-scene-sidebar" aria-label="Vocabulario de objetos personales y cotidianos"><h3>Vocabulario <span>25 términos</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
@@ -501,7 +501,7 @@ function renderEntryHallwaysScene(words) {
     return '<div class="vocabulary-scene-intro"><p>Selecciona un número de la imagen o una palabra de la columna.</p><span>20 términos interactivos</span></div>' +
       '<div class="vocabulary-scene-layout"><div class="vocabulary-scene-visual">' +
       '<div class="vocabulary-house-scene vocabulary-entry-scene">' +
-      '<img class="vocabulary-house-image" src="assets/images/Recibidor escandinavo bañado por el sol.png" alt="Entrada y pasillo de una vivienda con puerta, perchero, espejo, consola, lámpara, alfombra y zapatero" width="1602" height="982" loading="lazy" decoding="async">' +
+      '<img class="vocabulary-house-image" src="assets/images/Recibidor escandinavo bañado por el sol.webp" alt="Entrada y pasillo de una vivienda con puerta, perchero, espejo, consola, lámpara, alfombra y zapatero" width="1602" height="982" loading="lazy" decoding="async">' +
       '<svg class="scene-hotspot-overlay" viewBox="0 0 1602 982" preserveAspectRatio="none" role="group" aria-label="Vocabulario interactivo de la entrada y los pasillos">' +
       pictograms + svgHotspots + '</svg></div>' + floatingCard + '</div>' +
       '<aside class="vocabulary-scene-sidebar" aria-label="Vocabulario de entrada y pasillos"><h3>Vocabulario <span>20 términos</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
@@ -566,7 +566,7 @@ function renderBathroomScene(words) {
     return '<div class="vocabulary-scene-intro"><p>Selecciona un número de la imagen o una palabra de la columna.</p><span>24 términos interactivos</span></div>' +
       '<div class="vocabulary-scene-layout"><div class="vocabulary-scene-visual">' +
       '<div class="vocabulary-house-scene vocabulary-bathroom-scene">' +
-      '<img class="vocabulary-house-image" src="assets/images/Salle de bains moderne beige.png" alt="Baño moderno con lavabo, espejo, bañera, inodoro, ducha, mueble y accesorios de higiene" width="1602" height="982" loading="lazy" decoding="async">' +
+      '<img class="vocabulary-house-image" src="assets/images/Salle de bains moderne beige.webp" alt="Baño moderno con lavabo, espejo, bañera, inodoro, ducha, mueble y accesorios de higiene" width="1602" height="982" loading="lazy" decoding="async">' +
       '<svg class="scene-hotspot-overlay" viewBox="0 0 1602 982" preserveAspectRatio="none" role="group" aria-label="Vocabulario interactivo del baño">' +
       svgHotspots + '</svg></div>' + floatingCard + '</div>' +
       '<aside class="vocabulary-scene-sidebar" aria-label="Vocabulario del baño"><h3>Vocabulario <span>24 términos</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
@@ -634,7 +634,7 @@ function renderBathroomScene(words) {
     return '<div class="vocabulary-scene-intro"><p>Selecciona un número de la imagen o una palabra de la columna.</p><span>26 términos interactivos</span></div>' +
       '<div class="vocabulary-scene-layout"><div class="vocabulary-scene-visual">' +
       '<div class="vocabulary-house-scene vocabulary-bedroom-scene">' +
-      '<img class="vocabulary-house-image" src="assets/images/Dormitorio acogedor con detalles botánicos.png" alt="Dormitorio acogedor con cama vestida con varias capas de ropa de cama, mesita, lámpara, armario, cómoda, ventana con persiana y cortinas" width="1670" height="942" loading="lazy" decoding="async">' +
+      '<img class="vocabulary-house-image" src="assets/images/Dormitorio acogedor con detalles botánicos.webp" alt="Dormitorio acogedor con cama vestida con varias capas de ropa de cama, mesita, lámpara, armario, cómoda, ventana con persiana y cortinas" width="1670" height="942" loading="lazy" decoding="async">' +
       '<svg class="scene-hotspot-overlay" viewBox="0 0 1670 942" preserveAspectRatio="none" role="group" aria-label="Vocabulario interactivo del dormitorio">' +
       svgHotspots + '</svg></div>' + floatingCard + '</div>' +
       '<aside class="vocabulary-scene-sidebar" aria-label="Vocabulario del dormitorio"><h3>Vocabulario <span>26 términos</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
@@ -688,7 +688,7 @@ function renderBathroomScene(words) {
     return '<div class="vocabulary-scene-intro"><p>Selecciona un número de la imagen o una palabra de la columna.</p><span>25 términos interactivos</span></div>' +
       '<div class="vocabulary-scene-layout"><div class="vocabulary-scene-visual">' +
       '<div class="vocabulary-house-scene vocabulary-kitchen-scene">' +
-      '<img class="vocabulary-house-image" src="assets/images/Cocina-moderna-llena-de-detalles.png" alt="Cocina moderna con electrodomésticos, fregadero, utensilios, vajilla y cubiertos" width="1648" height="1024" loading="lazy" decoding="async">' +
+      '<img class="vocabulary-house-image" src="assets/images/Cocina-moderna-llena-de-detalles.webp" alt="Cocina moderna con electrodomésticos, fregadero, utensilios, vajilla y cubiertos" width="1648" height="1024" loading="lazy" decoding="async">' +
       '<svg class="scene-hotspot-overlay" viewBox="0 0 1648 1024" preserveAspectRatio="none" role="group" aria-label="Vocabulario interactivo de la cocina">' +
       svgHotspots + '</svg></div>' + floatingCard + '</div>' +
       '<aside class="vocabulary-scene-sidebar" aria-label="Vocabulario de la cocina"><h3>Vocabulario <span>25 términos</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
