@@ -320,3 +320,61 @@
   .lesson-footer { margin-top: .55rem; }
   .home-benefits { padding-top: .35rem; }
 }
+
+
+/* Contenido SEO y explicativo de la página de inicio */
+.home-seo-section { padding: clamp(3.5rem, 7vw, 6rem) 0; background: #F7FEFF; }
+.home-seo-grid { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(240px,.65fr); align-items: center; gap: clamp(2rem,6vw,6rem); }
+.home-seo-copy h2, .home-seo-heading h2, .home-how h2, .home-access-inner h2 {
+  margin: 0; color: var(--coq-deeper); font-size: clamp(1.9rem,3.8vw,3.2rem); line-height: 1.08; letter-spacing: -.065em;
+}
+.home-seo-copy > p { max-width: 48rem; color: #476D77; font-size: 1rem; line-height: 1.85; }
+.home-seo-aside {
+  padding: 2rem; border: 1px solid rgba(14,116,144,.16); border-radius: 1.2rem;
+  background: linear-gradient(145deg,#E1FAFC,#FFFFFF); box-shadow: 0 18px 45px rgba(4,63,76,.07);
+}
+.home-seo-aside-label { display: block; margin-bottom: 1.5rem; color: var(--coq-teal); font-size: .72rem; font-weight: 900; letter-spacing: .16em; }
+.home-seo-aside strong { display: block; color: var(--coq-deeper); font-size: 1.65rem; letter-spacing: -.05em; }
+.home-seo-aside p { margin-bottom: 0; color: #476D77; line-height: 1.7; }
+.home-seo-soft { background: #E9FAFC; }
+.home-seo-heading { max-width: 760px; margin-bottom: 2rem; }
+.home-seo-heading > p { color: #476D77; line-height: 1.8; }
+.home-level-descriptions { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1rem; }
+.home-level-descriptions article {
+  padding: 1.4rem; border: 1px solid rgba(14,116,144,.15); border-radius: 1rem; background: rgba(255,255,255,.8);
+}
+.home-level-descriptions article > span { color: var(--coq-teal); font-size: 1.7rem; font-weight: 900; letter-spacing: -.06em; }
+.home-level-descriptions h3 { margin: .55rem 0; color: var(--coq-deeper); font-size: 1.05rem; }
+.home-level-descriptions p { margin: 0; color: #476D77; font-size: .88rem; line-height: 1.7; }
+.home-how { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: clamp(2rem,6vw,6rem); align-items: start; }
+.home-how ol { display: grid; gap: 1.3rem; margin: 0; padding-left: 1.4rem; }
+.home-how li { padding-left: .4rem; color: var(--coq-teal); }
+.home-how li strong, .home-how li span { display: block; }
+.home-how li strong { color: var(--coq-deeper); font-size: 1.05rem; }
+.home-how li span { margin-top: .35rem; color: #476D77; line-height: 1.7; }
+.home-access-section { padding: clamp(3rem,6vw,5rem) 0; color: var(--coq-ice); background: linear-gradient(120deg,#043B48,#022630); }
+.home-access-inner { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 2rem; align-items: center; }
+.home-access-inner .home-kicker { color: #A5F3FC; }
+.home-access-inner h2 { max-width: 700px; color: var(--coq-ice); }
+.home-access-inner p { max-width: 760px; margin-bottom: 0; color: rgba(236,254,255,.78); line-height: 1.8; }
+.home-access-duration {
+  display: flex; align-items: center; gap: 1rem; padding: 1.2rem 1.5rem;
+  border: 1px solid rgba(103,232,249,.3); border-radius: 1rem; background: rgba(236,254,255,.07);
+}
+.home-access-duration strong { color: var(--coq-coral); font-size: 3.2rem; line-height: 1; letter-spacing: -.08em; }
+.home-access-duration span { color: var(--coq-ice); font-size: .82rem; line-height: 1.4; }
+.home-faq-section { padding: clamp(3.5rem,7vw,6rem) 0; background: #F7FEFF; }
+.home-faq-list { max-width: 900px; border-top: 1px solid rgba(14,116,144,.18); }
+.home-faq-list details { padding: 1.15rem 0; border-bottom: 1px solid rgba(14,116,144,.18); }
+.home-faq-list summary { color: var(--coq-deeper); font-weight: 800; cursor: pointer; }
+.home-faq-list details p { max-width: 800px; margin: .8rem 0 0; color: #476D77; line-height: 1.75; }
+@media (max-width: 820px) {
+  .home-seo-grid, .home-how { grid-template-columns: 1fr; }
+  .home-level-descriptions { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .home-access-inner { grid-template-columns: 1fr; }
+  .home-access-duration { justify-self: start; }
+}
+@media (max-width: 560px) {
+  .home-level-descriptions { grid-template-columns: 1fr; }
+  .home-access-duration { width: 100%; }
+}
