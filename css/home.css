@@ -229,3 +229,94 @@
     scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important;
   }
 }
+
+
+/* Hero completo dentro del viewport en escritorio y tablet */
+@media (min-width: 641px) {
+  .home-hero {
+    box-sizing: border-box;
+    height: calc(100svh - 5.1rem);
+    min-height: 540px;
+    padding: clamp(.8rem, 2.2vh, 1.5rem) 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .home-hero > .container {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .home-hero-grid {
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: clamp(1rem, 3vw, 3rem);
+  }
+  .home-hero-copy { min-width: 0; }
+  .home-kicker { margin-bottom: clamp(.5rem, 1.5vh, 1rem); font-size: clamp(.62rem, .8vw, .75rem); }
+  .home-hero h1 { font-size: clamp(2.7rem, 5.5vw, 5.6rem); }
+  .home-hero-lead {
+    max-width: 31rem;
+    margin-top: clamp(.7rem, 1.8vh, 1.3rem);
+    font-size: clamp(.88rem, 1.15vw, 1.05rem);
+    line-height: 1.5;
+  }
+  .home-hero-actions { gap: .9rem; margin-top: clamp(.8rem, 2vh, 1.5rem); }
+  .home-hero .button-primary { min-height: 3rem; }
+  .home-visual {
+    height: auto;
+    min-height: 0;
+    min-width: 0;
+  }
+  .lesson-window {
+    width: min(100%, 500px);
+    padding: clamp(.9rem, 1.5vw, 1.35rem);
+  }
+  .lesson-window h2 { margin-top: .8rem; font-size: clamp(1.35rem, 2.4vw, 2rem); }
+  .lesson-caption { margin-bottom: .8rem; }
+  .lesson-rule { padding: .8rem; }
+  .lesson-example { margin-top: .6rem; padding: .75rem; }
+  .lesson-footer { margin-top: .8rem; }
+  .floating-vocab { right: -.4rem; bottom: 1.2rem; width: 160px; }
+  .floating-progress { left: -.4rem; bottom: .2rem; width: 145px; }
+  .home-benefits {
+    flex: 0 0 auto;
+    margin-top: .4rem;
+    padding-top: .55rem;
+    gap: 1rem;
+  }
+  .home-benefit-number { font-size: 1.45rem; }
+}
+@media (min-width: 641px) and (max-width: 980px) {
+  .home-hero { min-height: 540px; }
+  .home-hero-grid { gap: .8rem; }
+  .home-hero h1 { font-size: clamp(2.55rem, 5.8vw, 3.8rem); }
+  .home-hero-lead { font-size: .88rem; }
+  .home-hero-actions { align-items: flex-start; flex-direction: column; gap: .7rem; }
+  .lesson-window { padding: .85rem; transform: rotate(1deg); }
+  .lesson-window h2 { font-size: 1.35rem; }
+  .lesson-example p { font-size: .8rem; }
+  .floating-vocab { right: -.2rem; bottom: .7rem; width: 130px; padding: .7rem; }
+  .floating-progress { left: -.2rem; bottom: 0; width: 125px; padding: .7rem; }
+  .floating-panel strong { font-size: .9rem; }
+  .home-benefits { gap: .6rem; }
+  .home-benefit { gap: .55rem; }
+  .home-benefit-number { font-size: 1.25rem; }
+  .home-benefit strong { font-size: .82rem; }
+  .home-benefit span:last-child { font-size: .68rem; }
+}
+@media (min-width: 641px) and (max-height: 700px) {
+  .home-hero { min-height: 0; }
+  .home-hero h1 { font-size: clamp(2.45rem, 5vw, 4.5rem); }
+  .home-hero-lead { margin-top: .55rem; line-height: 1.35; }
+  .home-hero-actions { margin-top: .7rem; }
+  .home-hero .button-primary { min-height: 2.7rem; }
+  .lesson-window { padding: .75rem; }
+  .lesson-window h2 { margin-top: .55rem; }
+  .lesson-caption { margin-bottom: .55rem; }
+  .lesson-rule { padding: .6rem; }
+  .lesson-example { padding: .55rem; }
+  .lesson-footer { margin-top: .55rem; }
+  .home-benefits { padding-top: .35rem; }
+}
