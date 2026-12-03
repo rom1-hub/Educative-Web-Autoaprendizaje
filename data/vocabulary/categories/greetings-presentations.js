@@ -25,6 +25,7 @@
       {
         id: 'greetings-farewells',
         title: 'Despedidas',
+        scene: 'greetings-farewells-hotspots',
         entries: [
           { id:'farewell-au-revoir', word:'au revoir', translation:'adiós / hasta luego', emoji:'👋' },
           { id:'farewell-a-bientot', word:'à bientôt', translation:'hasta pronto', emoji:'🔜' },
