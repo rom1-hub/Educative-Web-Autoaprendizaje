@@ -740,6 +740,60 @@ function renderBathroomScene(words) {
       '<aside class="vocabulary-scene-sidebar" aria-label="Vocabulario de saludos básicos"><h3>Vocabulario <span>9 expresiones</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
   }
 
+
+  function renderGreetingsFarewellsScene(words) {
+    const byId = new Map(words.map(word => [word.id, word]));
+    // Imagen 1536 × 1024: doce situaciones en una cuadrícula de 3 × 4.
+    const hotspots = [
+      {id:"farewell-au-revoir",x:256,y:128},
+      {id:"farewell-a-bientot",x:768,y:128},
+      {id:"farewell-a-plus-tard",x:1280,y:128},
+      {id:"farewell-a-tout-a-lheure",x:256,y:384},
+      {id:"farewell-a-demain",x:768,y:384},
+      {id:"farewell-a-lundi",x:1280,y:384},
+      {id:"farewell-a-la-prochaine",x:256,y:640},
+      {id:"farewell-bonne-journee",x:768,y:640},
+      {id:"farewell-bonne-soiree",x:1280,y:640},
+      {id:"farewell-bon-week-end",x:256,y:896},
+      {id:"farewell-a-plus",x:768,y:896},
+      {id:"farewell-salut",x:1280,y:896}
+    ];
+    const selected = words.find(word => wordKey(word) === selectedWord);
+    const selectedSpot = selected ? hotspots.find(spot => spot.id === selected.id) : null;
+    const svgHotspots = hotspots.map((spot,index) => {
+      const word = byId.get(spot.id);
+      if (!word) return "";
+      const active = selectedWord === wordKey(word);
+      return '<g class="vocabulary-scene-hotspot ' + (active ? "is-selected" : "") +
+        '" data-scene-word="' + escapeHTML(wordKey(word)) + '" role="button" tabindex="0" aria-label="' +
+        escapeHTML(word.french + " — " + word.spanish) + '" aria-pressed="' + active + '">' +
+        '<circle class="scene-marker-halo" cx="' + spot.x + '" cy="' + spot.y + '" r="23"></circle>' +
+        '<circle class="scene-marker" cx="' + spot.x + '" cy="' + spot.y + '" r="17"></circle>' +
+        '<text x="' + spot.x + '" y="' + (spot.y + 6) + '" style="font-size:18px">' + (index + 1) + '</text></g>';
+    }).join("");
+    const sceneLegend = hotspots.map((spot,index) => {
+      const word = byId.get(spot.id);
+      if (!word) return "";
+      const active = selectedWord === wordKey(word);
+      return '<button type="button" class="vocabulary-scene-legend-item ' + (active ? "is-selected" : "") +
+        '" data-scene-word="' + escapeHTML(wordKey(word)) + '" aria-pressed="' + active + '">' +
+        '<span class="vocabulary-scene-legend-number">' + (index + 1) + '</span>' +
+        '<span><strong>' + escapeHTML(word.french) + '</strong><small>' + escapeHTML(word.spanish) + '</small></span></button>';
+    }).join("");
+    const floatingCard = selected && selectedSpot
+      ? '<div class="vocabulary-scene-popover" style="--scene-x:' + (selectedSpot.x / 1536 * 100) + '%;--scene-y:' + (selectedSpot.y / 1024 * 100) + '%" role="status">' +
+        '<button type="button" class="vocabulary-scene-popover-close" data-scene-close aria-label="Cerrar ficha">×</button>' +
+        detailMarkup(selected) + '</div>'
+      : '<div class="vocabulary-scene-selection">Selecciona un número para consultar la expresión y su traducción.</div>';
+    return '<div class="vocabulary-scene-intro"><p>Selecciona un número de la imagen o una expresión de la columna.</p><span>12 expresiones interactivas</span></div>' +
+      '<div class="vocabulary-scene-layout"><div class="vocabulary-scene-visual">' +
+      '<div class="vocabulary-house-scene vocabulary-farewells-scene">' +
+      '<img class="vocabulary-house-image" src="assets/images/despedidas-interactivo.webp" alt="Doce situaciones cotidianas de despedida entre amigos, familiares y compañeros" width="1536" height="1024" loading="lazy" decoding="async">' +
+      '<svg class="scene-hotspot-overlay" viewBox="0 0 1536 1024" preserveAspectRatio="none" role="group" aria-label="Expresiones interactivas de despedida">' +
+      svgHotspots + '</svg></div>' + floatingCard + '</div>' +
+      '<aside class="vocabulary-scene-sidebar" aria-label="Vocabulario de despedidas"><h3>Vocabulario <span>12 expresiones</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
+  }
+
   function renderBrowse() {
     const category = getCategory(), subcategory = getSubcategory();
     const query = $("vocabulary-search-input").value.trim();
@@ -771,6 +825,10 @@ function renderBathroomScene(words) {
 
     const words = selectedWords();
     $("vocabulary-status").textContent = category.name + " · " + subcategory.name;
+    if (subcategory.scene === "greetings-farewells-hotspots") {
+      const sceneHeading = '<div class="vocabulary-breadcrumb">Vocabulario <span>›</span> ' + escapeHTML(category.name) + ' <span>›</span> <strong>' + escapeHTML(subcategory.name) + '</strong></div><div class="vocabulary-heading"><div><h2>' + escapeHTML(subcategory.name) + '</h2><p>Aprende distintas formas de despedirte en francés según el momento y la situación.</p></div><span class="vocabulary-count">' + words.length + ' expresiones</span></div>';
+      return sceneHeading + renderGreetingsFarewellsScene(words);
+    }
     if (subcategory.scene === "greetings-basic-hotspots") {
       const sceneHeading = '<div class="vocabulary-breadcrumb">Vocabulario <span>›</span> ' + escapeHTML(category.name) + ' <span>›</span> <strong>' + escapeHTML(subcategory.name) + '</strong></div><div class="vocabulary-heading"><div><h2>' + escapeHTML(subcategory.name) + '</h2><p>Descubre cómo saludar, conocer a alguien y dar la bienvenida en francés.</p></div><span class="vocabulary-count">' + words.length + ' expresiones</span></div>';
       return sceneHeading + renderGreetingsBasicScene(words);
