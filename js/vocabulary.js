@@ -872,88 +872,47 @@ if (subcategory.scene === "bathroom-hotspots") {
     catalog = (await api.loadAll()).map(mapCategory);
     populateCategorySelect();
 
-    // Resistencia elástica en los extremos: desplazamiento corto y retorno al soltar.
+    // Indicador discreto de final de lista: unos pocos píxeles y retorno suave.
     const vocabularyWorkspace = document.querySelector(".vocabulary-workspace");
     if (vocabularyWorkspace) {
       const scrollableListSelector = ".vocabulary-scene-legend, .vocabulary-category-list";
-      const returnTimers = new WeakMap();
-      const setElasticOffset = (list, axis, offset) => {
-        const safeOffset = Math.max(-12, Math.min(12, offset));
-        list.style.transition = "none";
-        list.style.transform = axis === "x"
-          ? "translate3d(" + safeOffset + "px,0,0)"
-          : "translate3d(0," + safeOffset + "px,0)";
-      };
-      const releaseElasticOffset = list => {
-        if (returnTimers.has(list)) clearTimeout(returnTimers.get(list));
-        requestAnimationFrame(() => {
-          list.style.transition = "transform 220ms cubic-bezier(.2,.75,.25,1)";
-          list.style.transform = "translate3d(0,0,0)";
-          const timer = setTimeout(() => {
-            list.style.transition = "";
-            list.style.transform = "";
-            returnTimers.delete(list);
-          }, 240);
-          returnTimers.set(list, timer);
-        });
-      };
-      const edgeDirection = (list, axis, delta) => {
-        if (axis === "x") {
-          if (list.scrollWidth <= list.clientWidth + 1) return 0;
-          if (delta > 0 && list.scrollLeft <= 0) return 1;
-          if (delta < 0 && list.scrollLeft + list.clientWidth >= list.scrollWidth - 1) return -1;
-        } else {
-          if (list.scrollHeight <= list.clientHeight + 1) return 0;
-          if (delta > 0 && list.scrollTop <= 0) return 1;
-          if (delta < 0 && list.scrollTop + list.clientHeight >= list.scrollHeight - 1) return -1;
-        }
-        return 0;
-      };
-      let wheelOffset = new WeakMap();
+      const timers = new WeakMap();
+      const offsets = new WeakMap();
+
       vocabularyWorkspace.addEventListener("wheel", event => {
+        // No intervenir en controles nativos: sus menús los gestiona el navegador.
+        if (event.target.closest("select, input, textarea, button")) return;
         const list = event.target.closest(scrollableListSelector);
         if (!list) return;
+
         const axis = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? "x" : "y";
         const delta = axis === "x" ? event.deltaX : event.deltaY;
-        const direction = edgeDirection(list, axis, delta);
-        if (!direction) return;
-        event.preventDefault();
-        const previous = wheelOffset.get(list) || 0;
-        const next = Math.max(-12, Math.min(12, previous - Math.sign(delta) * 2.5));
-        wheelOffset.set(list, next);
-        setElasticOffset(list, axis, next);
-        if (returnTimers.has(list)) clearTimeout(returnTimers.get(list));
-        returnTimers.set(list, setTimeout(() => {
-          releaseElasticOffset(list);
-          wheelOffset.delete(list);
-        }, 90));
-      }, { passive: false });
+        const atStart = axis === "x" ? list.scrollLeft <= 0 : list.scrollTop <= 0;
+        const atEnd = axis === "x"
+          ? list.scrollLeft + list.clientWidth >= list.scrollWidth - 1
+          : list.scrollTop + list.clientHeight >= list.scrollHeight - 1;
+        if (!(delta < 0 && atStart) && !(delta > 0 && atEnd)) return;
 
-      let touchState = null;
-      vocabularyWorkspace.addEventListener("touchstart", event => {
-        const list = event.target.closest(scrollableListSelector);
-        if (!list || !event.touches.length) { touchState = null; return; }
-        touchState = { list, x: event.touches[0].clientX, y: event.touches[0].clientY, axis: null };
+        const previous = offsets.get(list) || 0;
+        const next = Math.max(-4, Math.min(4, previous - Math.sign(delta) * 1.2));
+        offsets.set(list, next);
+        list.style.transition = "none";
+        list.style.transform = axis === "x"
+          ? "translate3d(" + next + "px,0,0)"
+          : "translate3d(0," + next + "px,0)";
+
+        if (timers.has(list)) clearTimeout(timers.get(list));
+        timers.set(list, setTimeout(() => {
+          list.style.transition = "transform 160ms ease-out";
+          list.style.transform = "translate3d(0,0,0)";
+          setTimeout(() => {
+            list.style.transition = "";
+            list.style.transform = "";
+            offsets.delete(list);
+            timers.delete(list);
+          }, 180);
+        }, 100));
       }, { passive: true });
-      vocabularyWorkspace.addEventListener("touchmove", event => {
-        if (!touchState || !event.touches.length) return;
-        const dx = touchState.x - event.touches[0].clientX;
-        const dy = touchState.y - event.touches[0].clientY;
-        const axis = touchState.axis || (Math.abs(dx) > Math.abs(dy) ? "x" : "y");
-        touchState.axis = axis;
-        const delta = axis === "x" ? dx : dy;
-        const direction = edgeDirection(touchState.list, axis, delta);
-        if (!direction) return;
-        event.preventDefault();
-        const offset = Math.max(-12, Math.min(12, -direction * Math.min(12, Math.abs(delta) * .35)));
-        setElasticOffset(touchState.list, axis, offset);
-      }, { passive: false });
-      const finishTouch = () => {
-        if (touchState) releaseElasticOffset(touchState.list);
-        touchState = null;
-      };
-      vocabularyWorkspace.addEventListener("touchend", finishTouch, { passive: true });
-      vocabularyWorkspace.addEventListener("touchcancel", finishTouch, { passive: true });
     }
     $("vocabulary-category-select").addEventListener("change", () => { populateSubcategorySelect(); render(); });
     $("vocabulary-subcategory-select").addEventListener("change", () => { selectedWord = null; render(); });
