@@ -324,3 +324,7 @@
 
 /* Proporción nativa de la imagen interactiva de cocina (1648 × 1024). */
 .vocabulary-scene-layout .vocabulary-kitchen-scene{aspect-ratio:1648/1024}
+
+
+/* Escena interactiva de saludos básicos: fotografía en cuadrícula 16:9. */
+.vocabulary-scene-layout .vocabulary-greetings-scene{aspect-ratio:1200/675}

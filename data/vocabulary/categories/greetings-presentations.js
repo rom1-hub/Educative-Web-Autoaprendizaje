@@ -9,6 +9,7 @@
       {
         id: 'greetings-basic',
         title: 'Saludos básicos',
+        scene: 'greetings-basic-hotspots',
         entries: [
           { id:'greeting-bonjour', word:'bonjour', translation:'buenos días', partOfSpeech:'interjection', emoji:'☀️' },
           { id:'greeting-salut', word:'salut', translation:'hola', partOfSpeech:'interjection', emoji:'👋' },
