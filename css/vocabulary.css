@@ -334,29 +334,14 @@
 .vocabulary-scene-layout .vocabulary-farewells-scene{aspect-ratio:1536/1024}
 
 
-/* Rebote elástico sutil al alcanzar los extremos de las listas de vocabulario. */
+
+/* Resistencia elástica: recorrido limitado y retorno suave al soltar. */
 .vocabulary-workspace .vocabulary-scene-legend,
 .vocabulary-workspace .vocabulary-category-list{
   overscroll-behavior:contain;
-  will-change:transform;
-}
-.vocabulary-workspace .vocabulary-scene-legend.is-bouncing-y{
-  animation:vocabulary-list-spring-y .34s ease-out;
-}
-.vocabulary-workspace .vocabulary-category-list.is-bouncing-x{
-  animation:vocabulary-list-spring-x .34s ease-out;
-}
-@keyframes vocabulary-list-spring-y{
-  0%,100%{transform:translateY(0)}
-  38%{transform:translateY(-4px)}
-  68%{transform:translateY(1.5px)}
-}
-@keyframes vocabulary-list-spring-x{
-  0%,100%{transform:translateX(0)}
-  38%{transform:translateX(-4px)}
-  68%{transform:translateX(1.5px)}
+  transform:translate3d(0,0,0);
 }
 @media(prefers-reduced-motion:reduce){
-  .vocabulary-workspace .vocabulary-scene-legend.is-bouncing-y,
-  .vocabulary-workspace .vocabulary-category-list.is-bouncing-x{animation:none}
+  .vocabulary-workspace .vocabulary-scene-legend,
+  .vocabulary-workspace .vocabulary-category-list{scroll-behavior:auto}
 }
