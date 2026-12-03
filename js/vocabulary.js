@@ -788,7 +788,7 @@ function renderBathroomScene(words) {
     return '<div class="vocabulary-scene-intro"><p>Selecciona un número de la imagen o una expresión de la columna.</p><span>12 expresiones interactivas</span></div>' +
       '<div class="vocabulary-scene-layout"><div class="vocabulary-scene-visual">' +
       '<div class="vocabulary-house-scene vocabulary-farewells-scene">' +
-      '<img class="vocabulary-house-image" src="assets/images/despedidas-interactivo.webp" alt="Doce situaciones cotidianas de despedida entre amigos, familiares y compañeros" width="1536" height="1024" loading="lazy" decoding="async">' +
+      '<img class="vocabulary-house-image" src="assets/images/despedidas-55.webp" alt="Doce situaciones cotidianas de despedida entre amigos, familiares y compañeros" width="1536" height="1024" loading="lazy" decoding="async">' +
       '<svg class="scene-hotspot-overlay" viewBox="0 0 1536 1024" preserveAspectRatio="none" role="group" aria-label="Expresiones interactivas de despedida">' +
       svgHotspots + '</svg></div>' + floatingCard + '</div>' +
       '<aside class="vocabulary-scene-sidebar" aria-label="Vocabulario de despedidas"><h3>Vocabulario <span>12 expresiones</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
