@@ -872,7 +872,7 @@ if (subcategory.scene === "bathroom-hotspots") {
     catalog = (await api.loadAll()).map(mapCategory);
     populateCategorySelect();
 
-    // Indicador discreto de final de lista: unos pocos píxeles y retorno suave.
+    // Indicador discreto de final de lista: desplazamiento breve y retorno al detenerse.
     const vocabularyWorkspace = document.querySelector(".vocabulary-workspace");
     if (vocabularyWorkspace) {
       const scrollableListSelector = ".vocabulary-scene-legend, .vocabulary-category-list";
@@ -880,38 +880,43 @@ if (subcategory.scene === "bathroom-hotspots") {
       const offsets = new WeakMap();
 
       vocabularyWorkspace.addEventListener("wheel", event => {
-        // No intervenir en controles nativos: sus menús los gestiona el navegador.
-        if (event.target.closest("select, input, textarea, button")) return;
+        // Se excluyen solo los controles nativos; los elementos de las listas son botones.
+        if (event.target.closest("select, input, textarea")) return;
         const list = event.target.closest(scrollableListSelector);
         if (!list) return;
 
         const axis = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? "x" : "y";
         const delta = axis === "x" ? event.deltaX : event.deltaY;
-        const atStart = axis === "x" ? list.scrollLeft <= 0 : list.scrollTop <= 0;
-        const atEnd = axis === "x"
-          ? list.scrollLeft + list.clientWidth >= list.scrollWidth - 1
-          : list.scrollTop + list.clientHeight >= list.scrollHeight - 1;
-        if (!(delta < 0 && atStart) && !(delta > 0 && atEnd)) return;
+        if (!delta) return;
 
-        const previous = offsets.get(list) || 0;
-        const next = Math.max(-4, Math.min(4, previous - Math.sign(delta) * 1.2));
-        offsets.set(list, next);
-        list.style.transition = "none";
-        list.style.transform = axis === "x"
-          ? "translate3d(" + next + "px,0,0)"
-          : "translate3d(0," + next + "px,0)";
+        // Comprobar después del scroll nativo para detectar también el último gesto del trackpad.
+        requestAnimationFrame(() => {
+          const atStart = axis === "x" ? list.scrollLeft <= 1 : list.scrollTop <= 1;
+          const atEnd = axis === "x"
+            ? list.scrollLeft + list.clientWidth >= list.scrollWidth - 2
+            : list.scrollTop + list.clientHeight >= list.scrollHeight - 2;
+          if (!(delta < 0 && atStart) && !(delta > 0 && atEnd)) return;
 
-        if (timers.has(list)) clearTimeout(timers.get(list));
-        timers.set(list, setTimeout(() => {
-          list.style.transition = "transform 160ms ease-out";
-          list.style.transform = "translate3d(0,0,0)";
-          setTimeout(() => {
-            list.style.transition = "";
-            list.style.transform = "";
-            offsets.delete(list);
-            timers.delete(list);
-          }, 180);
-        }, 100));
+          const previous = offsets.get(list) || 0;
+          const next = Math.max(-7, Math.min(7, previous - Math.sign(delta) * 1.8));
+          offsets.set(list, next);
+          list.style.transition = "none";
+          list.style.transform = axis === "x"
+            ? "translate3d(" + next + "px,0,0)"
+            : "translate3d(0," + next + "px,0)";
+
+          if (timers.has(list)) clearTimeout(timers.get(list));
+          timers.set(list, setTimeout(() => {
+            list.style.transition = "transform 180ms ease-out";
+            list.style.transform = "translate3d(0,0,0)";
+            setTimeout(() => {
+              list.style.transition = "";
+              list.style.transform = "";
+              offsets.delete(list);
+              timers.delete(list);
+            }, 200);
+          }, 140));
+        });
       }, { passive: true });
     }
     $("vocabulary-category-select").addEventListener("change", () => { populateSubcategorySelect(); render(); });
