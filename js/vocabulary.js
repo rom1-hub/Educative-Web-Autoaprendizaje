@@ -871,6 +871,56 @@ if (subcategory.scene === "bathroom-hotspots") {
     if (!window.COQ_VOCABULARY_DATABASE || !api) throw new Error("No se ha cargado el registro de vocabulario.");
     catalog = (await api.loadAll()).map(mapCategory);
     populateCategorySelect();
+
+    // Rebote elástico discreto al alcanzar los extremos de las listas desplazables.
+    const vocabularyWorkspace = document.querySelector(".vocabulary-workspace");
+    if (vocabularyWorkspace) {
+      const scrollableListSelector = ".vocabulary-scene-legend, .vocabulary-category-list";
+      const bounceAtEdge = (list, axis) => {
+        const className = axis === "x" ? "is-bouncing-x" : "is-bouncing-y";
+        if (list.dataset.bounceLocked === "true") return;
+        list.dataset.bounceLocked = "true";
+        list.classList.remove("is-bouncing-x", "is-bouncing-y");
+        void list.offsetWidth;
+        list.classList.add(className);
+        list.addEventListener("animationend", () => {
+          list.classList.remove(className);
+          delete list.dataset.bounceLocked;
+        }, { once: true });
+      };
+      const isAtScrollEdge = (list, axis, delta) => {
+        if (axis === "x") {
+          if (list.scrollWidth <= list.clientWidth + 1) return false;
+          return delta < 0 ? list.scrollLeft <= 0 : list.scrollLeft + list.clientWidth >= list.scrollWidth - 1;
+        }
+        if (list.scrollHeight <= list.clientHeight + 1) return false;
+        return delta < 0 ? list.scrollTop <= 0 : list.scrollTop + list.clientHeight >= list.scrollHeight - 1;
+      };
+      vocabularyWorkspace.addEventListener("wheel", event => {
+        const list = event.target.closest(scrollableListSelector);
+        if (!list) return;
+        const axis = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? "x" : "y";
+        const delta = axis === "x" ? event.deltaX : event.deltaY;
+        if (delta && isAtScrollEdge(list, axis, delta)) bounceAtEdge(list, axis);
+      }, { passive: true });
+
+      let touchStart = null;
+      vocabularyWorkspace.addEventListener("touchstart", event => {
+        const list = event.target.closest(scrollableListSelector);
+        if (!list || !event.touches.length) { touchStart = null; return; }
+        touchStart = { list, x: event.touches[0].clientX, y: event.touches[0].clientY };
+      }, { passive: true });
+      vocabularyWorkspace.addEventListener("touchmove", event => {
+        if (!touchStart || !event.touches.length) return;
+        const dx = touchStart.x - event.touches[0].clientX;
+        const dy = touchStart.y - event.touches[0].clientY;
+        const axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+        const delta = axis === "x" ? dx : dy;
+        if (delta && isAtScrollEdge(touchStart.list, axis, delta)) bounceAtEdge(touchStart.list, axis);
+      }, { passive: true });
+      vocabularyWorkspace.addEventListener("touchend", () => { touchStart = null; }, { passive: true });
+      vocabularyWorkspace.addEventListener("touchcancel", () => { touchStart = null; }, { passive: true });
+    }
     $("vocabulary-category-select").addEventListener("change", () => { populateSubcategorySelect(); render(); });
     $("vocabulary-subcategory-select").addEventListener("change", () => { selectedWord = null; render(); });
     $("vocabulary-reset-filters").addEventListener("click", () => {
