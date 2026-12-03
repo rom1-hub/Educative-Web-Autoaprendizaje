@@ -872,54 +872,88 @@ if (subcategory.scene === "bathroom-hotspots") {
     catalog = (await api.loadAll()).map(mapCategory);
     populateCategorySelect();
 
-    // Rebote elástico discreto al alcanzar los extremos de las listas desplazables.
+    // Resistencia elástica en los extremos: desplazamiento corto y retorno al soltar.
     const vocabularyWorkspace = document.querySelector(".vocabulary-workspace");
     if (vocabularyWorkspace) {
       const scrollableListSelector = ".vocabulary-scene-legend, .vocabulary-category-list";
-      const bounceAtEdge = (list, axis) => {
-        const className = axis === "x" ? "is-bouncing-x" : "is-bouncing-y";
-        if (list.dataset.bounceLocked === "true") return;
-        list.dataset.bounceLocked = "true";
-        list.classList.remove("is-bouncing-x", "is-bouncing-y");
-        void list.offsetWidth;
-        list.classList.add(className);
-        list.addEventListener("animationend", () => {
-          list.classList.remove(className);
-          delete list.dataset.bounceLocked;
-        }, { once: true });
+      const returnTimers = new WeakMap();
+      const setElasticOffset = (list, axis, offset) => {
+        const safeOffset = Math.max(-12, Math.min(12, offset));
+        list.style.transition = "none";
+        list.style.transform = axis === "x"
+          ? "translate3d(" + safeOffset + "px,0,0)"
+          : "translate3d(0," + safeOffset + "px,0)";
       };
-      const isAtScrollEdge = (list, axis, delta) => {
+      const releaseElasticOffset = list => {
+        if (returnTimers.has(list)) clearTimeout(returnTimers.get(list));
+        requestAnimationFrame(() => {
+          list.style.transition = "transform 220ms cubic-bezier(.2,.75,.25,1)";
+          list.style.transform = "translate3d(0,0,0)";
+          const timer = setTimeout(() => {
+            list.style.transition = "";
+            list.style.transform = "";
+            returnTimers.delete(list);
+          }, 240);
+          returnTimers.set(list, timer);
+        });
+      };
+      const edgeDirection = (list, axis, delta) => {
         if (axis === "x") {
-          if (list.scrollWidth <= list.clientWidth + 1) return false;
-          return delta < 0 ? list.scrollLeft <= 0 : list.scrollLeft + list.clientWidth >= list.scrollWidth - 1;
+          if (list.scrollWidth <= list.clientWidth + 1) return 0;
+          if (delta > 0 && list.scrollLeft <= 0) return 1;
+          if (delta < 0 && list.scrollLeft + list.clientWidth >= list.scrollWidth - 1) return -1;
+        } else {
+          if (list.scrollHeight <= list.clientHeight + 1) return 0;
+          if (delta > 0 && list.scrollTop <= 0) return 1;
+          if (delta < 0 && list.scrollTop + list.clientHeight >= list.scrollHeight - 1) return -1;
         }
-        if (list.scrollHeight <= list.clientHeight + 1) return false;
-        return delta < 0 ? list.scrollTop <= 0 : list.scrollTop + list.clientHeight >= list.scrollHeight - 1;
+        return 0;
       };
+      let wheelOffset = new WeakMap();
       vocabularyWorkspace.addEventListener("wheel", event => {
         const list = event.target.closest(scrollableListSelector);
         if (!list) return;
         const axis = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? "x" : "y";
         const delta = axis === "x" ? event.deltaX : event.deltaY;
-        if (delta && isAtScrollEdge(list, axis, delta)) bounceAtEdge(list, axis);
-      }, { passive: true });
+        const direction = edgeDirection(list, axis, delta);
+        if (!direction) return;
+        event.preventDefault();
+        const previous = wheelOffset.get(list) || 0;
+        const next = Math.max(-12, Math.min(12, previous - Math.sign(delta) * 2.5));
+        wheelOffset.set(list, next);
+        setElasticOffset(list, axis, next);
+        if (returnTimers.has(list)) clearTimeout(returnTimers.get(list));
+        returnTimers.set(list, setTimeout(() => {
+          releaseElasticOffset(list);
+          wheelOffset.delete(list);
+        }, 90));
+      }, { passive: false });
 
-      let touchStart = null;
+      let touchState = null;
       vocabularyWorkspace.addEventListener("touchstart", event => {
         const list = event.target.closest(scrollableListSelector);
-        if (!list || !event.touches.length) { touchStart = null; return; }
-        touchStart = { list, x: event.touches[0].clientX, y: event.touches[0].clientY };
+        if (!list || !event.touches.length) { touchState = null; return; }
+        touchState = { list, x: event.touches[0].clientX, y: event.touches[0].clientY, axis: null };
       }, { passive: true });
       vocabularyWorkspace.addEventListener("touchmove", event => {
-        if (!touchStart || !event.touches.length) return;
-        const dx = touchStart.x - event.touches[0].clientX;
-        const dy = touchStart.y - event.touches[0].clientY;
-        const axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+        if (!touchState || !event.touches.length) return;
+        const dx = touchState.x - event.touches[0].clientX;
+        const dy = touchState.y - event.touches[0].clientY;
+        const axis = touchState.axis || (Math.abs(dx) > Math.abs(dy) ? "x" : "y");
+        touchState.axis = axis;
         const delta = axis === "x" ? dx : dy;
-        if (delta && isAtScrollEdge(touchStart.list, axis, delta)) bounceAtEdge(touchStart.list, axis);
-      }, { passive: true });
-      vocabularyWorkspace.addEventListener("touchend", () => { touchStart = null; }, { passive: true });
-      vocabularyWorkspace.addEventListener("touchcancel", () => { touchStart = null; }, { passive: true });
+        const direction = edgeDirection(touchState.list, axis, delta);
+        if (!direction) return;
+        event.preventDefault();
+        const offset = Math.max(-12, Math.min(12, -direction * Math.min(12, Math.abs(delta) * .35)));
+        setElasticOffset(touchState.list, axis, offset);
+      }, { passive: false });
+      const finishTouch = () => {
+        if (touchState) releaseElasticOffset(touchState.list);
+        touchState = null;
+      };
+      vocabularyWorkspace.addEventListener("touchend", finishTouch, { passive: true });
+      vocabularyWorkspace.addEventListener("touchcancel", finishTouch, { passive: true });
     }
     $("vocabulary-category-select").addEventListener("change", () => { populateSubcategorySelect(); render(); });
     $("vocabulary-subcategory-select").addEventListener("change", () => { selectedWord = null; render(); });
