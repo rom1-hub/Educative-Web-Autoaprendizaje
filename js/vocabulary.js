@@ -1271,6 +1271,72 @@ function renderBathroomScene(words) {
       '<aside class="vocabulary-scene-sidebar" aria-label="Vocabulario de la familia política"><h3>Vocabulario <span>7 términos</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
   }
 
+
+  function renderBodyHeadFaceScene(words) {
+    const byId = new Map(words.map(word => [word.id, word]));
+    // Retrato frontal 1536 × 1024; puntos sobre las zonas anatómicas correspondientes.
+    const hotspots = [
+      {id:"body-head",x:768,y:115},
+      {id:"body-face",x:768,y:545},
+      {id:"body-hair",x:760,y:55},
+      {id:"body-forehead",x:765,y:270},
+      {id:"body-eyebrow",x:675,y:350},
+      {id:"body-eyelash",x:675,y:405},
+      {id:"body-eye",x:680,y:425},
+      {id:"body-eyelid",x:860,y:395},
+      {id:"body-ear",x:1030,y:500},
+      {id:"body-nose",x:770,y:510},
+      {id:"body-cheek",x:910,y:555},
+      {id:"body-mouth",x:770,y:625},
+      {id:"body-lip",x:770,y:650},
+      {id:"body-tooth",x:770,y:610},
+      {id:"body-tongue",x:820,y:635},
+      {id:"body-chin",x:770,y:735},
+      {id:"body-jaw",x:900,y:700},
+      {id:"body-beard",x:850,y:690},
+      {id:"body-moustache",x:770,y:590},
+      {id:"body-skull",x:790,y:175},
+      {id:"body-nape",x:1050,y:760},
+      {id:"body-skin",x:570,y:555},
+      {id:"body-wrinkle",x:925,y:435},
+      {id:"body-throat",x:770,y:850}
+    ];
+    const selected = words.find(word => wordKey(word) === selectedWord);
+    const selectedSpot = selected ? hotspots.find(spot => spot.id === selected.id) : null;
+    const svgHotspots = hotspots.map((spot,index) => {
+      const word = byId.get(spot.id);
+      if (!word) return "";
+      const active = selectedWord === wordKey(word);
+      return '<g class="vocabulary-scene-hotspot ' + (active ? "is-selected" : "") +
+        '" data-scene-word="' + escapeHTML(wordKey(word)) + '" role="button" tabindex="0" aria-label="' +
+        escapeHTML(word.french + " — " + word.spanish) + '" aria-pressed="' + active + '">' +
+        '<circle class="scene-marker-halo" cx="' + spot.x + '" cy="' + spot.y + '" r="22"></circle>' +
+        '<circle class="scene-marker" cx="' + spot.x + '" cy="' + spot.y + '" r="16"></circle>' +
+        '<text x="' + spot.x + '" y="' + (spot.y + 5) + '" style="font-size:15px">' + (index + 1) + '</text></g>';
+    }).join("");
+    const sceneLegend = hotspots.map((spot,index) => {
+      const word = byId.get(spot.id);
+      if (!word) return "";
+      const active = selectedWord === wordKey(word);
+      return '<button type="button" class="vocabulary-scene-legend-item ' + (active ? "is-selected" : "") +
+        '" data-scene-word="' + escapeHTML(wordKey(word)) + '" aria-pressed="' + active + '">' +
+        '<span class="vocabulary-scene-legend-number">' + (index + 1) + '</span>' +
+        '<span><strong>' + escapeHTML(word.french) + '</strong><small>' + escapeHTML(word.spanish) + '</small></span></button>';
+    }).join("");
+    const floatingCard = selected && selectedSpot
+      ? '<div class="vocabulary-scene-popover" style="--scene-x:' + (selectedSpot.x / 1536 * 100) + '%;--scene-y:' + (selectedSpot.y / 1024 * 100) + '%" role="status">' +
+        '<button type="button" class="vocabulary-scene-popover-close" data-scene-close aria-label="Cerrar ficha">×</button>' +
+        detailMarkup(selected) + '</div>'
+      : '<div class="vocabulary-scene-selection">Selecciona un número para consultar la parte de la cabeza o la cara en francés.</div>';
+    return '<div class="vocabulary-scene-intro"><p>Selecciona un número del retrato o una palabra de la columna.</p><span>24 partes de la cabeza y la cara</span></div>' +
+      '<div class="vocabulary-scene-layout"><div class="vocabulary-scene-visual">' +
+      '<div class="vocabulary-house-scene vocabulary-body-scene">' +
+      '<img class="vocabulary-house-image" src="assets/images/cabeza-y-cara-interactivo.webp" alt="Retrato frontal de una persona para aprender las partes de la cabeza y la cara" width="1536" height="1024" loading="lazy" decoding="async">' +
+      '<svg class="scene-hotspot-overlay" viewBox="0 0 1536 1024" preserveAspectRatio="none" role="group" aria-label="Partes de la cabeza y la cara">' +
+      svgHotspots + '</svg></div>' + floatingCard + '</div>' +
+      '<aside class="vocabulary-scene-sidebar" aria-label="Vocabulario de la cabeza y la cara"><h3>Vocabulario <span>24 palabras</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
+  }
+
   function renderBrowse() {
     const category = getCategory(), subcategory = getSubcategory();
     const query = $("vocabulary-search-input").value.trim();
@@ -1333,6 +1399,10 @@ function renderBathroomScene(words) {
     if (subcategory.scene === "greetings-basic-hotspots") {
       const sceneHeading = '<div class="vocabulary-breadcrumb">Vocabulario <span>›</span> ' + escapeHTML(category.name) + ' <span>›</span> <strong>' + escapeHTML(subcategory.name) + '</strong></div><div class="vocabulary-heading"><div><h2>' + escapeHTML(subcategory.name) + '</h2><p>Descubre cómo saludar, conocer a alguien y dar la bienvenida en francés.</p></div><span class="vocabulary-count">' + words.length + ' expresiones</span></div>';
       return sceneHeading + renderGreetingsBasicScene(words);
+    }
+    if (subcategory.scene === "body-head-face-hotspots") {
+      const sceneHeading = '<div class="vocabulary-breadcrumb">Vocabulario <span>›</span> ' + escapeHTML(category.name) + ' <span>›</span> <strong>' + escapeHTML(subcategory.name) + '</strong></div><div class="vocabulary-heading"><div><h2>' + escapeHTML(subcategory.name) + '</h2><p>Identifica las partes principales de la cabeza y la cara en francés.</p></div><span class="vocabulary-count">' + words.length + ' palabras</span></div>';
+      return sceneHeading + renderBodyHeadFaceScene(words);
     }
     if (subcategory.scene === "family-in-law-hotspots") {
       const sceneHeading = '<div class="vocabulary-breadcrumb">Vocabulario <span>›</span> ' + escapeHTML(category.name) + ' <span>›</span> <strong>' + escapeHTML(subcategory.name) + '</strong></div><div class="vocabulary-heading"><div><h2>' + escapeHTML(subcategory.name) + '</h2><p>Aprende a identificar a los familiares que se incorporan a la familia por matrimonio o por una familia ensamblada.</p></div><span class="vocabulary-count">' + words.length + ' términos</span></div>';
