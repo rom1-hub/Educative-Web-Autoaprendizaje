@@ -1165,6 +1165,58 @@ function renderBathroomScene(words) {
       '<aside class="vocabulary-scene-sidebar" aria-label="Vocabulario de la familia cercana"><h3>Vocabulario <span>11 palabras</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
   }
 
+
+  function renderFamilyExtendedScene(words) {
+    const byId = new Map(words.map(word => [word.id, word]));
+    // Imagen genealógica 1536 × 1024: cuatro generaciones de familia extensa.
+    const hotspots = [
+      {id:"family-great-grandfather",x:580,y:130},
+      {id:"family-great-grandmother",x:950,y:130},
+      {id:"family-uncle",x:280,y:630},
+      {id:"family-aunt",x:570,y:630},
+      {id:"family-cousin-m",x:960,y:630},
+      {id:"family-cousin-f",x:1250,y:630},
+      {id:"family-nephew",x:285,y:890},
+      {id:"family-niece",x:550,y:890},
+      {id:"family-great-grandson",x:980,y:890},
+      {id:"family-great-granddaughter",x:1250,y:890}
+    ];
+    const selected = words.find(word => wordKey(word) === selectedWord);
+    const selectedSpot = selected ? hotspots.find(spot => spot.id === selected.id) : null;
+    const svgHotspots = hotspots.map((spot,index) => {
+      const word = byId.get(spot.id);
+      if (!word) return "";
+      const active = selectedWord === wordKey(word);
+      return '<g class="vocabulary-scene-hotspot ' + (active ? "is-selected" : "") +
+        '" data-scene-word="' + escapeHTML(wordKey(word)) + '" role="button" tabindex="0" aria-label="' +
+        escapeHTML(word.french + " — " + word.spanish) + '" aria-pressed="' + active + '">' +
+        '<circle class="scene-marker-halo" cx="' + spot.x + '" cy="' + spot.y + '" r="26"></circle>' +
+        '<circle class="scene-marker" cx="' + spot.x + '" cy="' + spot.y + '" r="19"></circle>' +
+        '<text x="' + spot.x + '" y="' + (spot.y + 6) + '" style="font-size:18px">' + (index + 1) + '</text></g>';
+    }).join("");
+    const sceneLegend = hotspots.map((spot,index) => {
+      const word = byId.get(spot.id);
+      if (!word) return "";
+      const active = selectedWord === wordKey(word);
+      return '<button type="button" class="vocabulary-scene-legend-item ' + (active ? "is-selected" : "") +
+        '" data-scene-word="' + escapeHTML(wordKey(word)) + '" aria-pressed="' + active + '">' +
+        '<span class="vocabulary-scene-legend-number">' + (index + 1) + '</span>' +
+        '<span><strong>' + escapeHTML(word.french) + '</strong><small>' + escapeHTML(word.spanish) + '</small></span></button>';
+    }).join("");
+    const floatingCard = selected && selectedSpot
+      ? '<div class="vocabulary-scene-popover" style="--scene-x:' + (selectedSpot.x / 1536 * 100) + '%;--scene-y:' + (selectedSpot.y / 1024 * 100) + '%" role="status">' +
+        '<button type="button" class="vocabulary-scene-popover-close" data-scene-close aria-label="Cerrar ficha">×</button>' +
+        detailMarkup(selected) + '</div>'
+      : '<div class="vocabulary-scene-selection">Selecciona un número para consultar el vínculo familiar en francés y su traducción.</div>';
+    return '<div class="vocabulary-scene-intro"><p>Selecciona un número de la imagen o un término de la columna.</p><span>10 miembros de la familia extensa</span></div>' +
+      '<div class="vocabulary-scene-layout"><div class="vocabulary-scene-visual">' +
+      '<div class="vocabulary-house-scene vocabulary-family-scene">' +
+      '<img class="vocabulary-house-image" src="assets/images/familia-extensa-arbol-genealogico.webp" alt="Árbol genealógico de cuatro generaciones con bisabuelos, tíos, primos, sobrinos y bisnietos" width="1536" height="1024" loading="lazy" decoding="async">' +
+      '<svg class="scene-hotspot-overlay" viewBox="0 0 1536 1024" preserveAspectRatio="none" role="group" aria-label="Vocabulario de la familia extensa">' +
+      svgHotspots + '</svg></div>' + floatingCard + '</div>' +
+      '<aside class="vocabulary-scene-sidebar" aria-label="Vocabulario de la familia extensa"><h3>Vocabulario <span>10 palabras</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
+  }
+
   function renderBrowse() {
     const category = getCategory(), subcategory = getSubcategory();
     const query = $("vocabulary-search-input").value.trim();
@@ -1227,6 +1279,10 @@ function renderBathroomScene(words) {
     if (subcategory.scene === "greetings-basic-hotspots") {
       const sceneHeading = '<div class="vocabulary-breadcrumb">Vocabulario <span>›</span> ' + escapeHTML(category.name) + ' <span>›</span> <strong>' + escapeHTML(subcategory.name) + '</strong></div><div class="vocabulary-heading"><div><h2>' + escapeHTML(subcategory.name) + '</h2><p>Descubre cómo saludar, conocer a alguien y dar la bienvenida en francés.</p></div><span class="vocabulary-count">' + words.length + ' expresiones</span></div>';
       return sceneHeading + renderGreetingsBasicScene(words);
+    }
+    if (subcategory.scene === "family-extended-hotspots") {
+      const sceneHeading = '<div class="vocabulary-breadcrumb">Vocabulario <span>›</span> ' + escapeHTML(category.name) + ' <span>›</span> <strong>' + escapeHTML(subcategory.name) + '</strong></div><div class="vocabulary-heading"><div><h2>' + escapeHTML(subcategory.name) + '</h2><p>Aprende a identificar a los miembros de la familia extensa y las distintas generaciones en francés.</p></div><span class="vocabulary-count">' + words.length + ' palabras</span></div>';
+      return sceneHeading + renderFamilyExtendedScene(words);
     }
     if (subcategory.scene === "family-close-hotspots") {
       const sceneHeading = '<div class="vocabulary-breadcrumb">Vocabulario <span>›</span> ' + escapeHTML(category.name) + ' <span>›</span> <strong>' + escapeHTML(subcategory.name) + '</strong></div><div class="vocabulary-heading"><div><h2>' + escapeHTML(subcategory.name) + '</h2><p>Aprende el vocabulario de los miembros de la familia más cercana en francés.</p></div><span class="vocabulary-count">' + words.length + ' palabras</span></div>';
