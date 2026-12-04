@@ -20,7 +20,7 @@
   const makeOrdinal = (id, word, translation, forms, spanishForms, audioGroups) => {
     const suffix = Number(id.slice(-2));
     const ordinalNumber = id.includes('ordinal-1-19-') ? (suffix === 1 ? 1 : suffix - 1) :
-      id.includes('ordinal-tens-and-1000-') ? (suffix <= 8 ? suffix * 10 : suffix === 9 ? 100 : 1000) : null;
+      id.includes('ordinal-tens-and-1000-') ? (suffix <= 8 ? (suffix + 1) * 10 : suffix === 9 ? 100 : 1000) : null;
     return {
       id, word, translation, partOfSpeech: 'adjective',
       numberBadge: ordinalNumber === 1 ? '1er' : ordinalNumber ? ordinalNumber + 'e' : '',
