@@ -9,6 +9,7 @@
       {
         id: 'family-close',
         title: 'Familia cercana',
+        scene: 'family-close-hotspots',
         entries: [
           {id:'person-father',word:'père',translation:'padre',articleFr:'un',articleEs:'un'},
           {id:'person-mother',word:'mère',translation:'madre',articleFr:'une',articleEs:'una'},
