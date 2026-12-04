@@ -14,6 +14,7 @@
       {
         id: 'body-head-face',
         title: 'Cabeza y cara',
+        scene: 'body-head-face-hotspots',
         entries: [
           { id:'body-head', word:'tête', translation:'cabeza', articleFr:'une', articleEs:'una' },
           { id:'body-face', word:'visage', translation:'cara / rostro', articleFr:'un', articleEs:'una' },
