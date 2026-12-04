@@ -1274,32 +1274,32 @@ function renderBathroomScene(words) {
 
   function renderBodyHeadFaceScene(words) {
     const byId = new Map(words.map(word => [word.id, word]));
-    // Retrato frontal 1536 × 1024; puntos sobre las zonas anatómicas correspondientes.
+    // Los números se distribuyen en dos columnas laterales; las líneas señalan cada zona anatómica.
     const hotspots = [
-      {id:"body-head",x:768,y:115},
-      {id:"body-face",x:768,y:545},
-      {id:"body-hair",x:760,y:55},
-      {id:"body-forehead",x:765,y:270},
-      {id:"body-eyebrow",x:675,y:350},
-      {id:"body-eyelash",x:675,y:405},
-      {id:"body-eye",x:680,y:425},
-      {id:"body-eyelid",x:860,y:395},
-      {id:"body-ear",x:1030,y:500},
-      {id:"body-nose",x:770,y:510},
-      {id:"body-cheek",x:910,y:555},
-      {id:"body-mouth",x:770,y:625},
-      {id:"body-lip",x:770,y:650},
-      {id:"body-tooth",x:770,y:610},
-      {id:"body-tongue",x:820,y:635},
-      {id:"body-chin",x:770,y:735},
-      {id:"body-jaw",x:900,y:700},
-      {id:"body-beard",x:850,y:690},
-      {id:"body-moustache",x:770,y:590},
-      {id:"body-skull",x:790,y:175},
-      {id:"body-nape",x:1050,y:760},
-      {id:"body-skin",x:570,y:555},
-      {id:"body-wrinkle",x:925,y:435},
-      {id:"body-throat",x:770,y:850}
+      {id:"body-head",x:95,y:65,tx:760,ty:115},
+      {id:"body-hair",x:95,y:146,tx:500,ty:140},
+      {id:"body-forehead",x:95,y:227,tx:690,ty:285},
+      {id:"body-eyebrow",x:95,y:308,tx:650,ty:365},
+      {id:"body-eyelash",x:95,y:389,tx:665,ty:405},
+      {id:"body-eye",x:95,y:470,tx:680,ty:430},
+      {id:"body-ear",x:95,y:551,tx:500,ty:490},
+      {id:"body-cheek",x:95,y:632,tx:600,ty:550},
+      {id:"body-skin",x:95,y:713,tx:555,ty:580},
+      {id:"body-jaw",x:95,y:794,tx:690,ty:705},
+      {id:"body-beard",x:95,y:875,tx:740,ty:710},
+      {id:"body-skull",x:95,y:956,tx:790,ty:175},
+      {id:"body-face",x:1440,y:65,tx:900,ty:540},
+      {id:"body-eyelid",x:1440,y:146,tx:865,ty:395},
+      {id:"body-nose",x:1440,y:227,tx:780,ty:510},
+      {id:"body-mouth",x:1440,y:308,tx:780,ty:625},
+      {id:"body-lip",x:1440,y:389,tx:780,ty:650},
+      {id:"body-tooth",x:1440,y:470,tx:780,ty:610},
+      {id:"body-tongue",x:1440,y:551,tx:810,ty:635},
+      {id:"body-chin",x:1440,y:632,tx:780,ty:735},
+      {id:"body-moustache",x:1440,y:713,tx:780,ty:590},
+      {id:"body-nape",x:1440,y:794,tx:1050,ty:760},
+      {id:"body-wrinkle",x:1440,y:875,tx:925,ty:435},
+      {id:"body-throat",x:1440,y:956,tx:780,ty:850}
     ];
     const selected = words.find(word => wordKey(word) === selectedWord);
     const selectedSpot = selected ? hotspots.find(spot => spot.id === selected.id) : null;
@@ -1310,8 +1310,10 @@ function renderBathroomScene(words) {
       return '<g class="vocabulary-scene-hotspot ' + (active ? "is-selected" : "") +
         '" data-scene-word="' + escapeHTML(wordKey(word)) + '" role="button" tabindex="0" aria-label="' +
         escapeHTML(word.french + " — " + word.spanish) + '" aria-pressed="' + active + '">' +
-        '<circle class="scene-marker-halo" cx="' + spot.x + '" cy="' + spot.y + '" r="22"></circle>' +
-        '<circle class="scene-marker" cx="' + spot.x + '" cy="' + spot.y + '" r="16"></circle>' +
+        '<line x1="' + spot.x + '" y1="' + spot.y + '" x2="' + spot.tx + '" y2="' + spot.ty +
+        '" stroke="currentColor" stroke-width="' + (active ? "3" : "2") + '" stroke-opacity="' + (active ? "0.95" : "0.62") + '"></line>' +
+        '<circle class="scene-marker-halo" cx="' + spot.x + '" cy="' + spot.y + '" r="23"></circle>' +
+        '<circle class="scene-marker" cx="' + spot.x + '" cy="' + spot.y + '" r="18"></circle>' +
         '<text x="' + spot.x + '" y="' + (spot.y + 5) + '" style="font-size:15px">' + (index + 1) + '</text></g>';
     }).join("");
     const sceneLegend = hotspots.map((spot,index) => {
