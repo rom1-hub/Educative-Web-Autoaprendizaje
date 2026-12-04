@@ -128,6 +128,7 @@
       {
         id: 'greetings-courtesy-contact',
         title: 'Fórmulas de cortesía y contacto',
+        scene: 'greetings-courtesy-contact-hotspots',
         entries: [
           { id:'courtesy-sil-vous-plait', word:"s'il vous plaît", translation:'por favor (tratamiento formal)', partOfSpeech:'expression', emoji:'🙏' },
           { id:'courtesy-sil-te-plait', word:"s'il te plaît", translation:'por favor (tratamiento informal)', partOfSpeech:'expression', emoji:'🙏' },
