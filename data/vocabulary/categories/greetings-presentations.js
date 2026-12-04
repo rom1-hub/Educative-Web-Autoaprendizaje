@@ -79,6 +79,7 @@
       {
         id: 'greetings-name-identity',
         title: 'Preguntar por el nombre y la identidad',
+        scene: 'greetings-name-identity-hotspots',
         entries: [
           { id:'identity-comment-vous-appelez-vous', word:'comment vous appelez-vous ?', translation:'¿cómo se llama?', partOfSpeech:'expression', emoji:'❓' },
           { id:'identity-comment-tu-tappelles', word:"comment tu t'appelles ?", translation:'¿cómo te llamas?', partOfSpeech:'expression', emoji:'❓' },
