@@ -44,6 +44,7 @@
       {
         id: 'greetings-how-are-you',
         title: 'Preguntar y decir cómo está alguien',
+        scene: 'greetings-how-are-you-hotspots',
         entries: [
           { id:'how-ca-va', word:'ça va ?', translation:'¿qué tal?', partOfSpeech:'expression', emoji:'🙂' },
           { id:'how-comment-allez-vous', word:'comment allez-vous ?', translation:'¿cómo está usted?', partOfSpeech:'expression', emoji:'🙂' },
