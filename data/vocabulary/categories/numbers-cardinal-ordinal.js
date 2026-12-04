@@ -2,20 +2,34 @@
 (function () {
   'use strict';
 
-  const makeEntries = (prefix, pairs) => pairs.map(([word, translation], index) => ({
-    id: 'numbers-' + prefix + '-' + String(index + 1).padStart(2, '0'),
-    word,
-    translation,
-    detailCategoryLabel: 'Determinante numeral'
-  }));
+  const makeEntries = (prefix, pairs) => {
+    const cardinalStarts = {
+      'cardinal-0-19': 0, 'cardinal-20-39': 20, 'cardinal-40-59': 40,
+      'cardinal-60-79': 60, 'cardinal-80-99': 80
+    };
+    const roundValues = [100,200,300,400,500,600,700,800,900,1000,10000,100000,1000000,10000000,1000000000];
+    return pairs.map(([word, translation], index) => ({
+      id: 'numbers-' + prefix + '-' + String(index + 1).padStart(2, '0'),
+      word,
+      translation,
+      numberBadge: String(prefix === 'cardinal-round' ? roundValues[index] : cardinalStarts[prefix] + index),
+      detailCategoryLabel: 'Determinante numeral'
+    }));
+  };
 
-  const makeOrdinal = (id, word, translation, forms, spanishForms, audioGroups) => ({
-    id, word, translation, partOfSpeech: 'adjective',
-    detailCategoryLabel: 'Adjetivo numeral',
-    adjectiveForms: forms,
-    adjectiveSpanishForms: spanishForms,
-    audioGroups
-  });
+  const makeOrdinal = (id, word, translation, forms, spanishForms, audioGroups) => {
+    const suffix = Number(id.slice(-2));
+    const ordinalNumber = id.includes('ordinal-1-19-') ? (suffix === 1 ? 1 : suffix - 1) :
+      id.includes('ordinal-tens-and-1000-') ? (suffix <= 8 ? suffix * 10 : suffix === 9 ? 100 : 1000) : null;
+    return {
+      id, word, translation, partOfSpeech: 'adjective',
+      numberBadge: ordinalNumber === 1 ? '1er' : ordinalNumber ? ordinalNumber + 'e' : '',
+      detailCategoryLabel: 'Adjetivo numeral',
+      adjectiveForms: forms,
+      adjectiveSpanishForms: spanishForms,
+      audioGroups
+    };
+  };
 
   const category = {
     id: 'numbers-cardinal-ordinal',
