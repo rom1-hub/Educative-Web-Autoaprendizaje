@@ -96,6 +96,7 @@
       {
         id: 'greetings-present-others',
         title: 'Presentar a otras personas',
+        scene: 'greetings-present-others-hotspots',
         entries: [
           { id:'present-voici-mon-ami', word:'voici mon ami', translation:'este es mi amigo', partOfSpeech:'expression', audioGroupId:'present-voici-mon-ami-audio', emoji:'👨' },
           { id:'present-voici-mon-amie', word:'voici mon amie', translation:'esta es mi amiga', partOfSpeech:'expression', audioGroupId:'present-voici-mon-ami-audio', emoji:'👩' },
