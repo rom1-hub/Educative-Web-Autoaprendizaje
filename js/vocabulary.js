@@ -1115,19 +1115,19 @@ function renderBathroomScene(words) {
 
   function renderFamilyCloseScene(words) {
     const byId = new Map(words.map(word => [word.id, word]));
-    // Imagen 1536 × 1024: doce paneles en una cuadrícula de 4 × 3.
+    // Imagen genealógica 1536 × 1024: retratos circulares en tres generaciones.
     const hotspots = [
-      {id:"person-father",x:112,y:100},
-      {id:"person-mother",x:337,y:100},
-      {id:"person-girl",x:562,y:100},
-      {id:"person-brother",x:787,y:100},
-      {id:"person-sister",x:112,y:300},
-      {id:"family-parents",x:337,y:300},
-      {id:"family-son",x:562,y:300},
-      {id:"family-grandfather",x:787,y:300},
-      {id:"family-grandmother",x:112,y:500},
-      {id:"family-grandson",x:337,y:500},
-      {id:"family-granddaughter",x:562,y:500}
+      {id:"family-grandfather",x:545,y:145},
+      {id:"family-grandmother",x:1005,y:145},
+      {id:"person-father",x:295,y:475},
+      {id:"person-mother",x:600,y:475},
+      {id:"family-parents",x:450,y:645},
+      {id:"person-brother",x:130,y:800},
+      {id:"person-sister",x:355,y:800},
+      {id:"family-son",x:570,y:800},
+      {id:"person-girl",x:790,y:800},
+      {id:"family-grandson",x:1090,y:800},
+      {id:"family-granddaughter",x:1330,y:800}
     ];
     const selected = words.find(word => wordKey(word) === selectedWord);
     const selectedSpot = selected ? hotspots.find(spot => spot.id === selected.id) : null;
@@ -1138,9 +1138,9 @@ function renderBathroomScene(words) {
       return '<g class="vocabulary-scene-hotspot ' + (active ? "is-selected" : "") +
         '" data-scene-word="' + escapeHTML(wordKey(word)) + '" role="button" tabindex="0" aria-label="' +
         escapeHTML(word.french + " — " + word.spanish) + '" aria-pressed="' + active + '">' +
-        '<circle class="scene-marker-halo" cx="' + spot.x + '" cy="' + spot.y + '" r="17"></circle>' +
-        '<circle class="scene-marker" cx="' + spot.x + '" cy="' + spot.y + '" r="12"></circle>' +
-        '<text x="' + spot.x + '" y="' + (spot.y + 4) + '">' + (index + 1) + '</text></g>';
+        '<circle class="scene-marker-halo" cx="' + spot.x + '" cy="' + spot.y + '" r="26"></circle>' +
+        '<circle class="scene-marker" cx="' + spot.x + '" cy="' + spot.y + '" r="19"></circle>' +
+        '<text x="' + spot.x + '" y="' + (spot.y + 6) + '" style="font-size:18px">' + (index + 1) + '</text></g>';
     }).join("");
     const sceneLegend = hotspots.map((spot,index) => {
       const word = byId.get(spot.id);
@@ -1152,15 +1152,15 @@ function renderBathroomScene(words) {
         '<span><strong>' + escapeHTML(word.french) + '</strong><small>' + escapeHTML(word.spanish) + '</small></span></button>';
     }).join("");
     const floatingCard = selected && selectedSpot
-      ? '<div class="vocabulary-scene-popover" style="--scene-x:' + (selectedSpot.x / 900 * 100) + '%;--scene-y:' + (selectedSpot.y / 600 * 100) + '%" role="status">' +
+      ? '<div class="vocabulary-scene-popover" style="--scene-x:' + (selectedSpot.x / 1536 * 100) + '%;--scene-y:' + (selectedSpot.y / 1024 * 100) + '%" role="status">' +
         '<button type="button" class="vocabulary-scene-popover-close" data-scene-close aria-label="Cerrar ficha">×</button>' +
         detailMarkup(selected) + '</div>'
       : '<div class="vocabulary-scene-selection">Selecciona un número para consultar el miembro de la familia en francés y su traducción.</div>';
     return '<div class="vocabulary-scene-intro"><p>Selecciona un número de la imagen o una palabra de la columna.</p><span>11 miembros de la familia</span></div>' +
       '<div class="vocabulary-scene-layout"><div class="vocabulary-scene-visual">' +
       '<div class="vocabulary-house-scene vocabulary-family-scene">' +
-      '<img class="vocabulary-house-image" src="assets/images/familia-cercana-interactiva.webp" alt="Collage de once escenas familiares: padre, madre, hija, hermanos, padres, hijo, abuelos y nietos" width="1536" height="1024" loading="lazy" decoding="async">' +
-      '<svg class="scene-hotspot-overlay" viewBox="0 0 900 600" preserveAspectRatio="none" role="group" aria-label="Miembros de la familia cercana">' +
+      '<img class="vocabulary-house-image" src="assets/images/familia-cercana-interactiva.webp" alt="Árbol genealógico con abuelos, padres, hermanos, hijos y nietos" width="1536" height="1024" loading="lazy" decoding="async">' +
+      '<svg class="scene-hotspot-overlay" viewBox="0 0 1536 1024" preserveAspectRatio="none" role="group" aria-label="Miembros de la familia cercana">' +
       svgHotspots + '</svg></div>' + floatingCard + '</div>' +
       '<aside class="vocabulary-scene-sidebar" aria-label="Vocabulario de la familia cercana"><h3>Vocabulario <span>11 palabras</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
   }
