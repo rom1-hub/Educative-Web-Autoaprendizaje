@@ -63,6 +63,7 @@
       {
         id: 'greetings-introduce-yourself',
         title: 'Presentarse',
+        scene: 'greetings-introduce-yourself-hotspots',
         entries: [
           { id:'intro-je-mappelle', word:"je m'appelle", translation:'me llamo', partOfSpeech:'expression', emoji:'🙋' },
           { id:'intro-mon-nom-est', word:'mon nom est', translation:'mi nombre es', partOfSpeech:'expression', emoji:'🪪' },
