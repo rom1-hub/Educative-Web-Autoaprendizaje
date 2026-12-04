@@ -1305,7 +1305,9 @@ function renderBathroomScene(words) {
       {id:"body-moustache",x:1450,y:770,tx:770,ty:615,side:"right"},
       {id:"body-throat",x:1450,y:890,tx:770,ty:855,side:"right"}
     ];
-    const hotspots = [...directMarkers, ...leftCallouts, ...rightCallouts];
+    const hotspots = [...directMarkers, ...leftCallouts, ...rightCallouts].sort((a, b) =>
+      words.findIndex(word => word.id === a.id) - words.findIndex(word => word.id === b.id)
+    );
     const selected = words.find(word => wordKey(word) === selectedWord);
     const selectedSpot = selected ? hotspots.find(spot => spot.id === selected.id) : null;
     const svgHotspots = hotspots.map((spot,index) => {
