@@ -1004,6 +1004,56 @@ function renderBathroomScene(words) {
       '<aside class="vocabulary-scene-sidebar" aria-label="Expresiones para presentar a otras personas"><h3>Vocabulario <span>10 expresiones</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
   }
 
+
+  function renderGreetingsMeetContactScene(words) {
+    const byId = new Map(words.map(word => [word.id, word]));
+    // Imagen 1536 × 1024: ocho situaciones en una cuadrícula de 4 × 2.
+    const hotspots = [
+      {id:"contact-faire-connaissance",x:192,y:256},
+      {id:"contact-ravi-faire-votre-connaissance",x:576,y:256},
+      {id:"contact-ravi-faire-ta-connaissance",x:960,y:256},
+      {id:"contact-content-vous-rencontrer",x:1344,y:256},
+      {id:"contact-content-te-rencontrer",x:192,y:768},
+      {id:"contact-ca-fait-plaisir-de-vous-voir",x:576,y:768},
+      {id:"contact-ca-fait-plaisir-de-te-voir",x:960,y:768},
+      {id:"contact-on-se-connait",x:1344,y:768}
+    ];
+    const selected = words.find(word => wordKey(word) === selectedWord);
+    const selectedSpot = selected ? hotspots.find(spot => spot.id === selected.id) : null;
+    const svgHotspots = hotspots.map((spot,index) => {
+      const word = byId.get(spot.id);
+      if (!word) return "";
+      const active = selectedWord === wordKey(word);
+      return '<g class="vocabulary-scene-hotspot ' + (active ? "is-selected" : "") +
+        '" data-scene-word="' + escapeHTML(wordKey(word)) + '" role="button" tabindex="0" aria-label="' +
+        escapeHTML(word.french + " — " + word.spanish) + '" aria-pressed="' + active + '">' +
+        '<circle class="scene-marker-halo" cx="' + spot.x + '" cy="' + spot.y + '" r="23"></circle>' +
+        '<circle class="scene-marker" cx="' + spot.x + '" cy="' + spot.y + '" r="17"></circle>' +
+        '<text x="' + spot.x + '" y="' + (spot.y + 6) + '" style="font-size:18px">' + (index + 1) + '</text></g>';
+    }).join("");
+    const sceneLegend = hotspots.map((spot,index) => {
+      const word = byId.get(spot.id);
+      if (!word) return "";
+      const active = selectedWord === wordKey(word);
+      return '<button type="button" class="vocabulary-scene-legend-item ' + (active ? "is-selected" : "") +
+        '" data-scene-word="' + escapeHTML(wordKey(word)) + '" aria-pressed="' + active + '">' +
+        '<span class="vocabulary-scene-legend-number">' + (index + 1) + '</span>' +
+        '<span><strong>' + escapeHTML(word.french) + '</strong><small>' + escapeHTML(word.spanish) + '</small></span></button>';
+    }).join("");
+    const floatingCard = selected && selectedSpot
+      ? '<div class="vocabulary-scene-popover" style="--scene-x:' + (selectedSpot.x / 1536 * 100) + '%;--scene-y:' + (selectedSpot.y / 1024 * 100) + '%" role="status">' +
+        '<button type="button" class="vocabulary-scene-popover-close" data-scene-close aria-label="Cerrar ficha">×</button>' +
+        detailMarkup(selected) + '</div>'
+      : '<div class="vocabulary-scene-selection">Selecciona un número para consultar la expresión y su traducción.</div>';
+    return '<div class="vocabulary-scene-intro"><p>Selecciona un número de la imagen o una expresión de la columna.</p><span>8 expresiones interactivas</span></div>' +
+      '<div class="vocabulary-scene-layout"><div class="vocabulary-scene-visual">' +
+      '<div class="vocabulary-house-scene vocabulary-greetings-scene">' +
+      '<img class="vocabulary-house-image" src="assets/images/conocer-y-establecer-contacto-interactivo.webp" alt="Ocho situaciones de encuentro y contacto social o profesional: saludos, apretones de manos, conversaciones y reencuentros" width="1536" height="1024" loading="lazy" decoding="async">' +
+      '<svg class="scene-hotspot-overlay" viewBox="0 0 1536 1024" preserveAspectRatio="none" role="group" aria-label="Expresiones en francés para conocer a alguien y establecer contacto">' +
+      svgHotspots + '</svg></div>' + floatingCard + '</div>' +
+      '<aside class="vocabulary-scene-sidebar" aria-label="Expresiones para conocer y establecer contacto"><h3>Vocabulario <span>8 expresiones</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
+  }
+
   function renderBrowse() {
     const category = getCategory(), subcategory = getSubcategory();
     const query = $("vocabulary-search-input").value.trim();
@@ -1035,6 +1085,10 @@ function renderBathroomScene(words) {
 
     const words = selectedWords();
     $("vocabulary-status").textContent = category.name + " · " + subcategory.name;
+    if (subcategory.scene === "greetings-meet-contact-hotspots") {
+      const sceneHeading = '<div class="vocabulary-breadcrumb">Vocabulario <span>›</span> ' + escapeHTML(category.name) + ' <span>›</span> <strong>' + escapeHTML(subcategory.name) + '</strong></div><div class="vocabulary-heading"><div><h2>' + escapeHTML(subcategory.name) + '</h2><p>Aprende a expresar el placer de conocer a alguien, reencontrarte y establecer contacto en situaciones formales e informales.</p></div><span class="vocabulary-count">' + words.length + ' expresiones</span></div>';
+      return sceneHeading + renderGreetingsMeetContactScene(words);
+    }
     if (subcategory.scene === "greetings-present-others-hotspots") {
       const sceneHeading = '<div class="vocabulary-breadcrumb">Vocabulario <span>›</span> ' + escapeHTML(category.name) + ' <span>›</span> <strong>' + escapeHTML(subcategory.name) + '</strong></div><div class="vocabulary-heading"><div><h2>' + escapeHTML(subcategory.name) + '</h2><p>Aprende a presentar a amigos, familiares y compañeros de trabajo en francés, con expresiones formales e informales.</p></div><span class="vocabulary-count">' + words.length + ' expresiones</span></div>';
       return sceneHeading + renderGreetingsPresentOthersScene(words);
