@@ -113,6 +113,7 @@
       {
         id: 'greetings-meet-contact',
         title: 'Conocer y establecer contacto',
+        scene: 'greetings-meet-contact-hotspots',
         entries: [
           { id:'contact-faire-connaissance', word:'faire connaissance', translation:'conocerse / entablar conocimiento', partOfSpeech:'expression', emoji:'🤝' },
           { id:'contact-ravi-faire-votre-connaissance', word:'ravi de faire votre connaissance', translation:'encantado de conocerle/la', partOfSpeech:'expression', adjectiveForms:{ masculineSingular:'ravi de faire votre connaissance', feminineSingular:'ravie de faire votre connaissance', masculinePlural:'ravis de faire votre connaissance', femininePlural:'ravies de faire votre connaissance' }, adjectiveSpanishForms:{ masculineSingular:'encantado de conocerle', feminineSingular:'encantada de conocerle', masculinePlural:'encantados de conocerle', femininePlural:'encantadas de conocerle' }, audioGroups:[['masculineSingular','feminineSingular','masculinePlural','femininePlural']], emoji:'🤝' },
