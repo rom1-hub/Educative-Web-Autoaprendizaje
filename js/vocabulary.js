@@ -1274,49 +1274,57 @@ function renderBathroomScene(words) {
 
   function renderBodyHeadFaceScene(words) {
     const byId = new Map(words.map(word => [word.id, word]));
-    // Mezcla de marcadores sobre el rostro y llamadas laterales para zonas pequeñas.
-    const hotspots = [
-      {id:"body-head",x:770,y:110,mode:'direct'},
-      {id:"body-hair",x:760,y:55,mode:'direct'},
-      {id:"body-forehead",x:770,y:255,mode:'direct'},
-      {id:"body-eyebrow",x:665,y:345,mode:'direct'},
-      {id:"body-eye",x:675,y:420,mode:'direct'},
-      {id:"body-eyelid",x:875,y:400,mode:'direct'},
-      {id:"body-nose",x:770,y:515,mode:'direct'},
-      {id:"body-cheek",x:620,y:555,mode:'direct'},
-      {id:"body-mouth",x:770,y:625,mode:'direct'},
-      {id:"body-lip",x:780,y:660,mode:'direct'},
-      {id:"body-chin",x:770,y:745,mode:'direct'},
-      {id:"body-face",x:930,y:540,mode:'direct'},
-      {id:"body-eyelash",x:95,y:130,tx:665,ty:405},
-      {id:"body-ear",x:95,y:300,tx:500,ty:490},
-      {id:"body-skin",x:95,y:470,tx:555,ty:580},
-      {id:"body-jaw",x:95,y:640,tx:690,ty:705},
-      {id:"body-beard",x:95,y:810,tx:740,ty:710},
-      {id:"body-skull",x:95,y:970,tx:790,ty:175},
-      {id:"body-tooth",x:1440,y:130,tx:780,ty:610},
-      {id:"body-tongue",x:1440,y:300,tx:810,ty:635},
-      {id:"body-moustache",x:1440,y:470,tx:780,ty:590},
-      {id:"body-nape",x:1440,y:640,tx:1050,ty:760},
-      {id:"body-wrinkle",x:1440,y:810,tx:925,ty:435},
-      {id:"body-throat",x:1440,y:970,tx:780,ty:850}
+    // Die partes principales se marcan sobre el rostro; los detalles usan llamadas laterales.
+    const directMarkers = [
+      {id:"body-hair",x:770,y:105},
+      {id:"body-head",x:520,y:260},
+      {id:"body-forehead",x:770,y:275},
+      {id:"body-eyebrow",x:640,y:365},
+      {id:"body-eye",x:680,y:435},
+      {id:"body-nose",x:770,y:535},
+      {id:"body-cheek",x:590,y:565},
+      {id:"body-face",x:960,y:555},
+      {id:"body-mouth",x:770,y:650},
+      {id:"body-chin",x:770,y:755}
     ];
+    const leftCallouts = [
+      {id:"body-skull",x:85,y:105,tx:790,ty:180,side:"left"},
+      {id:"body-eyelash",x:85,y:230,tx:635,ty:425,side:"left"},
+      {id:"body-ear",x:85,y:355,tx:495,ty:510,side:"left"},
+      {id:"body-skin",x:85,y:480,tx:570,ty:580,side:"left"},
+      {id:"body-jaw",x:85,y:605,tx:680,ty:710,side:"left"},
+      {id:"body-beard",x:85,y:730,tx:760,ty:705,side:"left"},
+      {id:"body-nape",x:85,y:855,tx:1010,ty:790,side:"left"}
+    ];
+    const rightCallouts = [
+      {id:"body-eyelid",x:1450,y:170,tx:875,ty:415,side:"right"},
+      {id:"body-wrinkle",x:1450,y:290,tx:920,ty:450,side:"right"},
+      {id:"body-lip",x:1450,y:410,tx:770,ty:675,side:"right"},
+      {id:"body-tooth",x:1450,y:530,tx:770,ty:642,side:"right"},
+      {id:"body-tongue",x:1450,y:650,tx:800,ty:660,side:"right"},
+      {id:"body-moustache",x:1450,y:770,tx:770,ty:615,side:"right"},
+      {id:"body-throat",x:1450,y:890,tx:770,ty:855,side:"right"}
+    ];
+    const hotspots = [...directMarkers, ...leftCallouts, ...rightCallouts];
     const selected = words.find(word => wordKey(word) === selectedWord);
     const selectedSpot = selected ? hotspots.find(spot => spot.id === selected.id) : null;
     const svgHotspots = hotspots.map((spot,index) => {
       const word = byId.get(spot.id);
       if (!word) return "";
       const active = selectedWord === wordKey(word);
-      const leader = spot.mode === "arrow"
-        ? '<line x1="' + spot.x + '" y1="' + spot.y + '" x2="' + spot.tx + '" y2="' + spot.ty +
-          '" stroke="currentColor" stroke-width="' + (active ? "3" : "2") + '" stroke-opacity="' + (active ? "0.95" : "0.62") + '"></line>'
+      const isCallout = Number.isFinite(spot.tx) && Number.isFinite(spot.ty);
+      const elbowX = spot.side === "left" ? 285 : 1250;
+      const leader = isCallout
+        ? '<path d="M ' + spot.x + ' ' + spot.y + ' L ' + elbowX + ' ' + spot.y + ' L ' + spot.tx + ' ' + spot.ty +
+          '" fill="none" stroke="#0E5260" stroke-width="' + (active ? "3.5" : "2.5") + '" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="' + (active ? "1" : "0.82") + '"></path>' +
+          '<circle cx="' + spot.tx + '" cy="' + spot.ty + '" r="4.5" fill="#0E5260" stroke="#ECFEFF" stroke-width="2"></circle>'
         : "";
       return '<g class="vocabulary-scene-hotspot ' + (active ? "is-selected" : "") +
         '" data-scene-word="' + escapeHTML(wordKey(word)) + '" role="button" tabindex="0" aria-label="' +
         escapeHTML(word.french + " — " + word.spanish) + '" aria-pressed="' + active + '">' +
         leader +
-        '<circle class="scene-marker-halo" cx="' + spot.x + '" cy="' + spot.y + '" r="23"></circle>' +
-        '<circle class="scene-marker" cx="' + spot.x + '" cy="' + spot.y + '" r="18"></circle>' +
+        '<circle class="scene-marker-halo" cx="' + spot.x + '" cy="' + spot.y + '" r="' + (isCallout ? "22" : "25") + '"></circle>' +
+        '<circle class="scene-marker" cx="' + spot.x + '" cy="' + spot.y + '" r="' + (isCallout ? "17" : "20") + '"></circle>' +
         '<text x="' + spot.x + '" y="' + (spot.y + 5) + '" style="font-size:15px">' + (index + 1) + '</text></g>';
     }).join("");
     const sceneLegend = hotspots.map((spot,index) => {
