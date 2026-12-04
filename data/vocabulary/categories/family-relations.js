@@ -27,6 +27,7 @@
       {
         id: 'family-extended',
         title: 'Familia extensa',
+        scene: 'family-extended-hotspots',
         entries: [
           {id:'family-uncle',word:'oncle',translation:'tío',articleFr:'un',articleEs:'un'},
           {id:'family-aunt',word:'tante',translation:'tía',articleFr:'une',articleEs:'una'},
