@@ -44,6 +44,7 @@
       {
         id: 'family-in-law',
         title: 'Familia política',
+        scene: 'family-in-law-hotspots',
         entries: [
           {id:'family-father-in-law',word:'beau-père',translation:'suegro / padrastro',articleFr:'un',articleEs:'un'},
           {id:'family-mother-in-law',word:'belle-mère',translation:'suegra / madrastra',articleFr:'une',articleEs:'una'},
