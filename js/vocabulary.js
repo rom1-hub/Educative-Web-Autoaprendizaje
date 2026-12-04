@@ -1170,16 +1170,21 @@ function renderBathroomScene(words) {
     const byId = new Map(words.map(word => [word.id, word]));
     // Imagen genealógica 1536 × 1024: cuatro generaciones de familia extensa.
     const hotspots = [
-      {id:"family-great-grandfather",x:580,y:130},
-      {id:"family-great-grandmother",x:950,y:130},
-      {id:"family-uncle",x:280,y:630},
-      {id:"family-aunt",x:570,y:630},
-      {id:"family-cousin-m",x:960,y:630},
-      {id:"family-cousin-f",x:1250,y:630},
-      {id:"family-nephew",x:285,y:890},
-      {id:"family-niece",x:550,y:890},
-      {id:"family-great-grandson",x:980,y:890},
-      {id:"family-great-granddaughter",x:1250,y:890}
+      // Bisabuelos: pareja de la parte superior.
+      {id:"family-great-grandfather",x:620,y:95},
+      {id:"family-great-grandmother",x:900,y:95},
+      // Tío y tía: pareja adulta de la rama derecha.
+      {id:"family-uncle",x:960,y:480},
+      {id:"family-aunt",x:1230,y:480},
+      // Primos: hijos de esa pareja.
+      {id:"family-cousin-m",x:975,y:670},
+      {id:"family-cousin-f",x:1200,y:670},
+      // Sobrino y sobrina: hijos de la hermana de la persona destacada.
+      {id:"family-nephew",x:550,y:830},
+      {id:"family-niece",x:700,y:830},
+      // Bisnietos: última generación de la rama inferior izquierda.
+      {id:"family-great-grandson",x:275,y:960},
+      {id:"family-great-granddaughter",x:360,y:960}
     ];
     const selected = words.find(word => wordKey(word) === selectedWord);
     const selectedSpot = selected ? hotspots.find(spot => spot.id === selected.id) : null;
