@@ -1159,7 +1159,7 @@ function renderBathroomScene(words) {
     return '<div class="vocabulary-scene-intro"><p>Selecciona un número de la imagen o una palabra de la columna.</p><span>11 miembros de la familia</span></div>' +
       '<div class="vocabulary-scene-layout"><div class="vocabulary-scene-visual">' +
       '<div class="vocabulary-house-scene vocabulary-family-scene">' +
-      '<img class="vocabulary-house-image" src="assets/images/familia-cercana-interactiva.webp" alt="Árbol genealógico con abuelos, padres, hermanos, hijos y nietos" width="1536" height="1024" loading="lazy" decoding="async">' +
+      '<img class="vocabulary-house-image" src="assets/images/familia-cercana-arbol-genealogico.webp" alt="Árbol genealógico con abuelos, padres, hermanos, hijos y nietos" width="1536" height="1024" loading="lazy" decoding="async">' +
       '<svg class="scene-hotspot-overlay" viewBox="0 0 1536 1024" preserveAspectRatio="none" role="group" aria-label="Miembros de la familia cercana">' +
       svgHotspots + '</svg></div>' + floatingCard + '</div>' +
       '<aside class="vocabulary-scene-sidebar" aria-label="Vocabulario de la familia cercana"><h3>Vocabulario <span>11 palabras</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
