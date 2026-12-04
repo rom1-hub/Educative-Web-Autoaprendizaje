@@ -900,6 +900,58 @@ function renderBathroomScene(words) {
       '<aside class="vocabulary-scene-sidebar" aria-label="Vocabulario para presentarse"><h3>Vocabulario <span>9 expresiones</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
   }
 
+
+  function renderGreetingsNameIdentityScene(words) {
+    const byId = new Map(words.map(word => [word.id, word]));
+    // Imagen 1536 × 1024: diez situaciones en una cuadrícula de 5 × 2.
+    const hotspots = [
+      {id:"identity-comment-vous-appelez-vous",x:153,y:256},
+      {id:"identity-comment-tu-tappelles",x:460,y:256},
+      {id:"identity-quel-est-votre-nom",x:768,y:256},
+      {id:"identity-quel-est-ton-nom",x:1076,y:256},
+      {id:"identity-quel-est-votre-prenom",x:1383,y:256},
+      {id:"identity-quel-est-ton-prenom",x:153,y:768},
+      {id:"identity-qui-etes-vous",x:460,y:768},
+      {id:"identity-qui-es-tu",x:768,y:768},
+      {id:"identity-vous-etes-qui",x:1076,y:768},
+      {id:"identity-tu-es-qui",x:1383,y:768}
+    ];
+    const selected = words.find(word => wordKey(word) === selectedWord);
+    const selectedSpot = selected ? hotspots.find(spot => spot.id === selected.id) : null;
+    const svgHotspots = hotspots.map((spot,index) => {
+      const word = byId.get(spot.id);
+      if (!word) return "";
+      const active = selectedWord === wordKey(word);
+      return '<g class="vocabulary-scene-hotspot ' + (active ? "is-selected" : "") +
+        '" data-scene-word="' + escapeHTML(wordKey(word)) + '" role="button" tabindex="0" aria-label="' +
+        escapeHTML(word.french + " — " + word.spanish) + '" aria-pressed="' + active + '">' +
+        '<circle class="scene-marker-halo" cx="' + spot.x + '" cy="' + spot.y + '" r="23"></circle>' +
+        '<circle class="scene-marker" cx="' + spot.x + '" cy="' + spot.y + '" r="17"></circle>' +
+        '<text x="' + spot.x + '" y="' + (spot.y + 6) + '" style="font-size:18px">' + (index + 1) + '</text></g>';
+    }).join("");
+    const sceneLegend = hotspots.map((spot,index) => {
+      const word = byId.get(spot.id);
+      if (!word) return "";
+      const active = selectedWord === wordKey(word);
+      return '<button type="button" class="vocabulary-scene-legend-item ' + (active ? "is-selected" : "") +
+        '" data-scene-word="' + escapeHTML(wordKey(word)) + '" aria-pressed="' + active + '">' +
+        '<span class="vocabulary-scene-legend-number">' + (index + 1) + '</span>' +
+        '<span><strong>' + escapeHTML(word.french) + '</strong><small>' + escapeHTML(word.spanish) + '</small></span></button>';
+    }).join("");
+    const floatingCard = selected && selectedSpot
+      ? '<div class="vocabulary-scene-popover" style="--scene-x:' + (selectedSpot.x / 1536 * 100) + '%;--scene-y:' + (selectedSpot.y / 1024 * 100) + '%" role="status">' +
+        '<button type="button" class="vocabulary-scene-popover-close" data-scene-close aria-label="Cerrar ficha">×</button>' +
+        detailMarkup(selected) + '</div>'
+      : '<div class="vocabulary-scene-selection">Selecciona un número para consultar la pregunta y su traducción.</div>';
+    return '<div class="vocabulary-scene-intro"><p>Selecciona un número de la imagen o una pregunta de la columna.</p><span>10 expresiones interactivas</span></div>' +
+      '<div class="vocabulary-scene-layout"><div class="vocabulary-scene-visual">' +
+      '<div class="vocabulary-house-scene vocabulary-greetings-scene">' +
+      '<img class="vocabulary-house-image" src="assets/images/preguntar-nombre-identidad-interactivo.webp" alt="Diez situaciones de conversación en las que se pregunta por el nombre, el apellido y la identidad, con trato formal e informal" width="1536" height="1024" loading="lazy" decoding="async">' +
+      '<svg class="scene-hotspot-overlay" viewBox="0 0 1536 1024" preserveAspectRatio="none" role="group" aria-label="Preguntas en francés sobre el nombre y la identidad">' +
+      svgHotspots + '</svg></div>' + floatingCard + '</div>' +
+      '<aside class="vocabulary-scene-sidebar" aria-label="Preguntas sobre el nombre y la identidad"><h3>Vocabulario <span>10 expresiones</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
+  }
+
   function renderBrowse() {
     const category = getCategory(), subcategory = getSubcategory();
     const query = $("vocabulary-search-input").value.trim();
@@ -931,6 +983,10 @@ function renderBathroomScene(words) {
 
     const words = selectedWords();
     $("vocabulary-status").textContent = category.name + " · " + subcategory.name;
+    if (subcategory.scene === "greetings-name-identity-hotspots") {
+      const sceneHeading = '<div class="vocabulary-breadcrumb">Vocabulario <span>›</span> ' + escapeHTML(category.name) + ' <span>›</span> <strong>' + escapeHTML(subcategory.name) + '</strong></div><div class="vocabulary-heading"><div><h2>' + escapeHTML(subcategory.name) + '</h2><p>Aprende a preguntar el nombre, el apellido y quién es una persona, con fórmulas formales e informales.</p></div><span class="vocabulary-count">' + words.length + ' expresiones</span></div>';
+      return sceneHeading + renderGreetingsNameIdentityScene(words);
+    }
     if (subcategory.scene === "greetings-introduce-yourself-hotspots") {
       const sceneHeading = '<div class="vocabulary-breadcrumb">Vocabulario <span>›</span> ' + escapeHTML(category.name) + ' <span>›</span> <strong>' + escapeHTML(subcategory.name) + '</strong></div><div class="vocabulary-heading"><div><h2>' + escapeHTML(subcategory.name) + '</h2><p>Aprende a presentarte, decir tu nombre y presentar a otras personas en francés.</p></div><span class="vocabulary-count">' + words.length + ' expresiones</span></div>';
       return sceneHeading + renderGreetingsIntroduceYourselfScene(words);
