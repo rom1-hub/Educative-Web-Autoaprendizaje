@@ -1414,7 +1414,7 @@ function renderBathroomScene(words) {
     return '<div class="vocabulary-scene-intro"><p>Los números señalan las partes de brazos, manos y pies. También puedes seleccionar un término de la columna.</p><span>' + words.length + ' partes del cuerpo</span></div>' +
       '<div class="vocabulary-scene-layout"><div class="vocabulary-scene-visual">' +
       '<div class="vocabulary-house-scene vocabulary-body-scene vocabulary-body-limbs-scene">' +
-      '<img class="vocabulary-house-image" src="assets/images/manos-brazos-pies-interactivo.webp" alt="Brazo extendido con la palma hacia delante, mano abierta, puño y vistas del pie" width="1536" height="1024" loading="lazy" decoding="async">' +
+      '<img class="vocabulary-house-image" src="assets/images/a_clean_high_resolution_isolated_white_backgroun.webp" alt="Brazo extendido con la palma hacia delante, mano abierta, puño y vistas del pie" width="1536" height="1024" loading="lazy" decoding="async">' +
       '<svg class="scene-hotspot-overlay" viewBox="0 0 1536 1024" preserveAspectRatio="none" role="group" aria-label="Partes de las manos, los brazos y los pies">' +
       svgHotspots + '</svg></div>' + floatingCard + '</div>' +
       '<aside class="vocabulary-scene-sidebar" aria-label="Vocabulario de manos, brazos y pies"><h3>Vocabulario <span>' + words.length + ' palabras</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
