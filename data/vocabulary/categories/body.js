@@ -103,6 +103,8 @@
           { id:'person-man', word:'homme', translation:'hombre', articleFr:'un', articleEs:'un' },
           { id:'person-woman', word:'femme', translation:'mujer', articleFr:'une', articleEs:'una' },
           { id:'person-child', word:'enfant', translation:'niño / niña', articleFr:'un', articleEs:'un / una' },
+          { id:'person-girl', word:'fille', translation:'chica / niña', articleFr:'une', articleEs:'una' },
+          { id:'person-child-female', word:'enfant', translation:'niña', articleFr:'une', articleEs:'una' },
           { id:'person-baby', word:'bébé', translation:'bebé', articleFr:'un', articleEs:'un / una' },
           { id:'person-boy', word:'garçon', translation:'niño / chico', articleFr:'un', articleEs:'un' },
           { id:'person-adult', word:'adulte', translation:'adulto / adulta', articleFr:'un / une', articleEs:'un / una' },
