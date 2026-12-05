@@ -1358,19 +1358,21 @@ function renderBathroomScene(words) {
     // Composición 1536 × 1024: figuras individuales arriba y grupos abajo.
     // Los números quedan en márgenes blancos y cada línea termina sobre la figura correspondiente.
     const hotspots = [
-      {id:"person-person",x:45,y:250,tx:165,ty:235},
-      {id:"person-man",x:315,y:250,tx:205,ty:145},
-      {id:"person-woman",x:325,y:470,tx:455,ty:345},
-      {id:"person-child",x:585,y:90,tx:730,ty:195},
-      {id:"person-baby",x:865,y:440,tx:990,ty:320},
-      {id:"person-boy",x:855,y:95,tx:735,ty:145},
-      {id:"person-adult",x:510,y:555,tx:645,ty:640},
-      {id:"person-young-person",x:1465,y:105,tx:1285,ty:205},
-      {id:"person-elderly-person",x:55,y:570,tx:285,ty:655},
-      {id:"person-neighbor",x:515,y:910,tx:650,ty:655},
-      {id:"person-neighbor-female",x:900,y:910,tx:800,ty:650},
-      {id:"person-couple",x:1460,y:760,tx:1185,ty:700},
-      {id:"person-individual",x:1045,y:475,tx:1110,ty:625}
+      {id:"person-person",x:55,y:500,tx:190,ty:250},
+      {id:"person-man",x:45,y:260,tx:190,ty:250},
+      {id:"person-woman",x:390,y:500,tx:390,ty:255},
+      {id:"person-child",x:540,y:500,tx:570,ty:260},
+      {id:"person-girl",x:900,y:500,tx:965,ty:260},
+      {id:"person-child-female",x:1165,y:500,tx:1160,ty:275},
+      {id:"person-baby",x:1490,y:310,tx:1370,ty:320},
+      {id:"person-boy",x:755,y:90,tx:770,ty:250},
+      {id:"person-adult",x:600,y:930,tx:600,ty:650},
+      {id:"person-young-person",x:880,y:90,tx:770,ty:250},
+      {id:"person-elderly-person",x:55,y:760,tx:295,ty:650},
+      {id:"person-neighbor",x:500,y:760,tx:600,ty:650},
+      {id:"person-neighbor-female",x:850,y:760,tx:800,ty:650},
+      {id:"person-couple",x:1490,y:760,tx:1130,ty:700},
+      {id:"person-individual",x:1490,y:500,tx:800,ty:650}
     ];
     const selected = words.find(word => wordKey(word) === selectedWord);
     const selectedSpot = selected ? hotspots.find(spot => spot.id === selected.id) : null;
@@ -1407,7 +1409,7 @@ function renderBathroomScene(words) {
     return '<div class="vocabulary-scene-intro"><p>Los números identifican personas y grupos de edad. También puedes seleccionar un término de la columna.</p><span>' + words.length + ' palabras</span></div>' +
       '<div class="vocabulary-scene-layout"><div class="vocabulary-scene-visual">' +
       '<div class="vocabulary-house-scene vocabulary-body-scene vocabulary-person-scene">' +
-      '<img class="vocabulary-house-image" src="assets/images/persona-interactivo.webp" alt="Composición de personas de distintas edades, personas adultas, mayores y parejas" width="1536" height="1024" loading="lazy" decoding="async">' +
+      '<img class="vocabulary-house-image" src="assets/images/persona-interactivo-v2.webp" alt="Composición de hombres, mujeres, niños, niñas, bebés, personas adultas, mayores y una pareja" width="1536" height="1024" loading="lazy" decoding="async">' +
       '<svg class="scene-hotspot-overlay" viewBox="0 0 1536 1024" preserveAspectRatio="none" role="group" aria-label="Vocabulario de personas">' +
       svgHotspots + '</svg></div>' + floatingCard + '</div>' +
       '<aside class="vocabulary-scene-sidebar" aria-label="Vocabulario de personas"><h3>Vocabulario <span>' + words.length + ' palabras</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
