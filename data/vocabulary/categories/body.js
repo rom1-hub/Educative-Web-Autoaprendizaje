@@ -97,6 +97,7 @@
       {
         id: 'body-person',
         title: 'Persona',
+        scene: 'person-hotspots',
         entries: [
           { id:'person-person', word:'personne', translation:'persona', articleFr:'une', articleEs:'una' },
           { id:'person-man', word:'homme', translation:'hombre', articleFr:'un', articleEs:'un' },
