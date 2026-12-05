@@ -1351,6 +1351,54 @@ function renderBathroomScene(words) {
       '<aside class="vocabulary-scene-sidebar" aria-label="Vocabulario de la cabeza y la cara"><h3>Vocabulario <span>' + words.length + ' palabras</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
   }
 
+
+  function renderBodyGeneralScene(words) {
+    const byId = new Map(words.map(word => [word.id, word]));
+    const hotspots = [
+      {id:"body-body",x:365,y:345},{id:"body-neck",x:365,y:178},{id:"body-shoulder",x:450,y:220},
+      {id:"body-chest",x:365,y:285},{id:"body-breast",x:420,y:300},{id:"body-back",x:770,y:315},
+      {id:"body-belly",x:365,y:420},{id:"body-navel",x:365,y:455},{id:"body-waist",x:365,y:485},
+      {id:"body-hip",x:420,y:525},{id:"body-pelvis",x:365,y:555},{id:"body-abdomen",x:365,y:390},
+      {id:"body-stomach",x:1360,y:500},{id:"body-liver",x:1115,y:500},{id:"body-kidney",x:1080,y:760},
+      {id:"body-intestine",x:1360,y:760},{id:"body-muscle",x:495,y:365},{id:"body-bone",x:425,y:770},
+      {id:"body-blood",x:1100,y:260},{id:"body-heart",x:1100,y:315},{id:"body-lung",x:1360,y:260}
+    ];
+    const selected = words.find(word => wordKey(word) === selectedWord);
+    const selectedSpot = selected ? hotspots.find(spot => spot.id === selected.id) : null;
+    const svgHotspots = hotspots.map((spot,index) => {
+      const word = byId.get(spot.id);
+      if (!word) return "";
+      const active = selectedWord === wordKey(word);
+      return '<g class="vocabulary-scene-hotspot ' + (active ? "is-selected" : "") +
+        '" data-scene-word="' + escapeHTML(wordKey(word)) + '" role="button" tabindex="0" aria-label="' +
+        escapeHTML(word.french + " — " + word.spanish) + '" aria-pressed="' + active + '">' +
+        '<circle class="scene-marker-halo" cx="' + spot.x + '" cy="' + spot.y + '" r="24"></circle>' +
+        '<circle class="scene-marker" cx="' + spot.x + '" cy="' + spot.y + '" r="19"></circle>' +
+        '<text x="' + spot.x + '" y="' + (spot.y + 5) + '" style="font-size:15px">' + (index + 1) + '</text></g>';
+    }).join("");
+    const sceneLegend = hotspots.map((spot,index) => {
+      const word = byId.get(spot.id);
+      if (!word) return "";
+      const active = selectedWord === wordKey(word);
+      return '<button type="button" class="vocabulary-scene-legend-item ' + (active ? "is-selected" : "") +
+        '" data-scene-word="' + escapeHTML(wordKey(word)) + '" aria-pressed="' + active + '">' +
+        '<span class="vocabulary-scene-legend-number">' + (index + 1) + '</span>' +
+        '<span><strong>' + escapeHTML(word.french) + '</strong><small>' + escapeHTML(word.spanish) + '</small></span></button>';
+    }).join("");
+    const floatingCard = selected && selectedSpot
+      ? '<div class="vocabulary-scene-popover" style="--scene-x:' + (selectedSpot.x / 1536 * 100) + '%;--scene-y:' + (selectedSpot.y / 1024 * 100) + '%" role="status">' +
+        '<button type="button" class="vocabulary-scene-popover-close" data-scene-close aria-label="Cerrar ficha">×</button>' +
+        detailMarkup(selected) + '</div>'
+      : '<div class="vocabulary-scene-selection">Selecciona un número para consultar la parte del cuerpo o el órgano en francés.</div>';
+    return '<div class="vocabulary-scene-intro"><p>Selecciona un número de la imagen o un término de la columna.</p><span>' + words.length + ' partes del cuerpo</span></div>' +
+      '<div class="vocabulary-scene-layout"><div class="vocabulary-scene-visual">' +
+      '<div class="vocabulary-house-scene vocabulary-body-general-scene">' +
+      '<img class="vocabulary-house-image" src="assets/images/cuerpo-interactivo.webp" alt="Ilustración anatómica educativa con dos figuras humanas vestidas, vistas de frente y de espaldas, y órganos internos representados a la derecha" width="1536" height="1024" loading="lazy" decoding="async">' +
+      '<svg class="scene-hotspot-overlay" viewBox="0 0 1536 1024" preserveAspectRatio="none" role="group" aria-label="Partes del cuerpo y órganos">' +
+      svgHotspots + '</svg></div>' + floatingCard + '</div>' +
+      '<aside class="vocabulary-scene-sidebar" aria-label="Vocabulario del cuerpo"><h3>Vocabulario <span>' + words.length + ' palabras</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
+  }
+
   function renderBrowse() {
     const category = getCategory(), subcategory = getSubcategory();
     const query = $("vocabulary-search-input").value.trim();
@@ -1413,6 +1461,10 @@ function renderBathroomScene(words) {
     if (subcategory.scene === "greetings-basic-hotspots") {
       const sceneHeading = '<div class="vocabulary-breadcrumb">Vocabulario <span>›</span> ' + escapeHTML(category.name) + ' <span>›</span> <strong>' + escapeHTML(subcategory.name) + '</strong></div><div class="vocabulary-heading"><div><h2>' + escapeHTML(subcategory.name) + '</h2><p>Descubre cómo saludar, conocer a alguien y dar la bienvenida en francés.</p></div><span class="vocabulary-count">' + words.length + ' expresiones</span></div>';
       return sceneHeading + renderGreetingsBasicScene(words);
+    }
+    if (subcategory.scene === "body-general-hotspots") {
+      const sceneHeading = '<div class="vocabulary-breadcrumb">Vocabulario <span>›</span> ' + escapeHTML(category.name) + ' <span>›</span> <strong>' + escapeHTML(subcategory.name) + '</strong></div><div class="vocabulary-heading"><div><h2>' + escapeHTML(subcategory.name) + '</h2><p>Identifica las principales partes del cuerpo y algunos órganos internos en francés.</p></div><span class="vocabulary-count">' + words.length + ' palabras</span></div>';
+      return sceneHeading + renderBodyGeneralScene(words);
     }
     if (subcategory.scene === "body-head-face-hotspots") {
       const sceneHeading = '<div class="vocabulary-breadcrumb">Vocabulario <span>›</span> ' + escapeHTML(category.name) + ' <span>›</span> <strong>' + escapeHTML(subcategory.name) + '</strong></div><div class="vocabulary-heading"><div><h2>' + escapeHTML(subcategory.name) + '</h2><p>Identifica las partes principales de la cabeza y la cara en francés.</p></div><span class="vocabulary-count">' + words.length + ' palabras</span></div>';
