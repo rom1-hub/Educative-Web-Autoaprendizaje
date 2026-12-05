@@ -43,6 +43,7 @@
       {
         id: 'body-general',
         title: 'Cuerpo',
+        scene: 'body-general-hotspots',
         entries: [
           { id:'body-body', word:'corps', translation:'cuerpo', articleFr:'un', articleEs:'un' },
           { id:'body-neck', word:'cou', translation:'cuello', articleFr:'un', articleEs:'un' },
@@ -62,7 +63,6 @@
           { id:'body-intestine', word:'intestin', translation:'intestino', articleFr:'un', articleEs:'un' },
           { id:'body-muscle', word:'muscle', translation:'músculo', articleFr:'un', articleEs:'un' },
           { id:'body-bone', word:'os', translation:'hueso', articleFr:'un', articleEs:'un' },
-          { id:'body-skeleton', word:'squelette', translation:'esqueleto', articleFr:'un', articleEs:'un' },
           { id:'body-blood', word:'sang', translation:'sangre', articleFr:'du', articleEs:'—' },
           { id:'body-heart', word:'cœur', translation:'corazón', articleFr:'un', articleEs:'un' },
           { id:'body-lung', word:'poumon', translation:'pulmón', articleFr:'un', articleEs:'un' }
