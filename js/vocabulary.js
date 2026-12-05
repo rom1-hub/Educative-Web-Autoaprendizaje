@@ -1357,22 +1357,24 @@ function renderBathroomScene(words) {
     const byId = new Map(words.map(word => [word.id, word]));
     // Composición 1536 × 1024: figuras individuales arriba y grupos abajo.
     // Los números quedan en márgenes blancos y cada línea termina sobre la figura correspondiente.
+    // Marcadores directamente sobre el pecho de cada figura; sin líneas ni flechas.
+    // Algunos conceptos generales comparten figura, pero los círculos quedan separados.
     const hotspots = [
-      {id:"person-person",x:55,y:500,tx:190,ty:250},
-      {id:"person-man",x:45,y:260,tx:190,ty:250},
-      {id:"person-woman",x:390,y:500,tx:390,ty:255},
-      {id:"person-child",x:540,y:500,tx:570,ty:260},
-      {id:"person-girl",x:900,y:500,tx:965,ty:260},
-      {id:"person-child-female",x:1165,y:500,tx:1160,ty:275},
-      {id:"person-baby",x:1490,y:310,tx:1370,ty:320},
-      {id:"person-boy",x:755,y:90,tx:770,ty:250},
-      {id:"person-adult",x:600,y:930,tx:600,ty:650},
-      {id:"person-young-person",x:880,y:90,tx:770,ty:250},
-      {id:"person-elderly-person",x:55,y:760,tx:295,ty:650},
-      {id:"person-neighbor",x:500,y:760,tx:600,ty:650},
-      {id:"person-neighbor-female",x:850,y:760,tx:800,ty:650},
-      {id:"person-couple",x:1490,y:760,tx:1130,ty:700},
-      {id:"person-individual",x:1490,y:500,tx:800,ty:650}
+      {id:"person-person",x:170,y:175},
+      {id:"person-man",x:215,y:215},
+      {id:"person-woman",x:385,y:175},
+      {id:"person-child",x:555,y:180},
+      {id:"person-girl",x:965,y:185},
+      {id:"person-child-female",x:1160,y:190},
+      {id:"person-baby",x:1360,y:325},
+      {id:"person-boy",x:605,y:220},
+      {id:"person-adult",x:585,y:625},
+      {id:"person-young-person",x:765,y:175},
+      {id:"person-elderly-person",x:295,y:650},
+      {id:"person-neighbor",x:630,y:670},
+      {id:"person-neighbor-female",x:800,y:665},
+      {id:"person-couple",x:1135,y:650},
+      {id:"person-individual",x:1190,y:690}
     ];
     const selected = words.find(word => wordKey(word) === selectedWord);
     const selectedSpot = selected ? hotspots.find(spot => spot.id === selected.id) : null;
@@ -1380,14 +1382,9 @@ function renderBathroomScene(words) {
       const word = byId.get(spot.id);
       if (!word) return "";
       const active = selectedWord === wordKey(word);
-      const leader = '<path d="M ' + spot.x + ' ' + spot.y + ' L ' + spot.tx + ' ' + spot.ty +
-        '" fill="none" stroke="#0E5260" stroke-width="' + (active ? "2.8" : "1.8") +
-        '" stroke-linecap="round" stroke-opacity="' + (active ? "1" : "0.78") + '"></path>' +
-        '<circle cx="' + spot.tx + '" cy="' + spot.ty + '" r="3.5" fill="#0E5260" stroke="#ECFEFF" stroke-width="1.5"></circle>';
       return '<g class="vocabulary-scene-hotspot ' + (active ? "is-selected" : "") +
         '" data-scene-word="' + escapeHTML(wordKey(word)) + '" role="button" tabindex="0" aria-label="' +
         escapeHTML(word.french + " — " + word.spanish) + '" aria-pressed="' + active + '">' +
-        leader +
         '<circle class="scene-marker-halo" cx="' + spot.x + '" cy="' + spot.y + '" r="21"></circle>' +
         '<circle class="scene-marker" cx="' + spot.x + '" cy="' + spot.y + '" r="16"></circle>' +
         '<text x="' + spot.x + '" y="' + (spot.y + 5) + '" style="font-size:14px">' + (index + 1) + '</text></g>';
@@ -1406,7 +1403,7 @@ function renderBathroomScene(words) {
         '<button type="button" class="vocabulary-scene-popover-close" data-scene-close aria-label="Cerrar ficha">×</button>' +
         detailMarkup(selected) + '</div>'
       : '<div class="vocabulary-scene-selection">Selecciona un número de la imagen o un término de la columna para consultar su significado.</div>';
-    return '<div class="vocabulary-scene-intro"><p>Los números identifican personas y grupos de edad. También puedes seleccionar un término de la columna.</p><span>' + words.length + ' palabras</span></div>' +
+    return '<div class="vocabulary-scene-intro"><p>Los números aparecen directamente sobre las personas. También puedes seleccionar un término de la columna.</p><span>' + words.length + ' palabras</span></div>' +
       '<div class="vocabulary-scene-layout"><div class="vocabulary-scene-visual">' +
       '<div class="vocabulary-house-scene vocabulary-body-scene vocabulary-person-scene">' +
       '<img class="vocabulary-house-image" src="assets/images/persona-interactivo-v2.webp" alt="Composición de hombres, mujeres, niños, niñas, bebés, personas adultas, mayores y una pareja" width="1536" height="1024" loading="lazy" decoding="async">' +
