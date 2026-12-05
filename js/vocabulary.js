@@ -1373,7 +1373,6 @@ function renderBathroomScene(words) {
       {id:"body-muscle",x:970,y:360,tx:495,ty:365,lane:885},
       {id:"body-hip",x:970,y:435,tx:420,ty:530,lane:865},
       {id:"body-pelvis",x:970,y:510,tx:365,ty:565,lane:845},
-      {id:"body-bone",x:970,y:585,tx:365,ty:770,lane:825},
       // Órganos: columna derecha, ordenados según su altura en la ilustración.
       {id:"body-blood",x:1500,y:180,tx:1100,ty:220,lane:1450},
       {id:"body-lung",x:1500,y:300,tx:1360,ty:260,lane:1470},
