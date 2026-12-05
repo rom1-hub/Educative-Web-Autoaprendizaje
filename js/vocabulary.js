@@ -1352,16 +1352,36 @@ function renderBathroomScene(words) {
   }
 
 
+
   function renderBodyGeneralScene(words) {
     const byId = new Map(words.map(word => [word.id, word]));
+    // Los números se distribuyen en los márgenes. Las líneas ortogonales terminan
+    // con una punta de flecha y mantienen el mismo orden vertical para no cruzarse.
     const hotspots = [
-      {id:"body-body",x:365,y:345},{id:"body-neck",x:365,y:178},{id:"body-shoulder",x:450,y:220},
-      {id:"body-chest",x:365,y:285},{id:"body-breast",x:420,y:300},{id:"body-back",x:770,y:315},
-      {id:"body-belly",x:365,y:420},{id:"body-navel",x:365,y:455},{id:"body-waist",x:365,y:485},
-      {id:"body-hip",x:420,y:525},{id:"body-pelvis",x:365,y:555},{id:"body-abdomen",x:365,y:390},
-      {id:"body-stomach",x:1360,y:500},{id:"body-liver",x:1115,y:500},{id:"body-kidney",x:1080,y:760},
-      {id:"body-intestine",x:1360,y:760},{id:"body-muscle",x:495,y:365},{id:"body-bone",x:425,y:770},
-      {id:"body-blood",x:1100,y:260},{id:"body-heart",x:1100,y:315},{id:"body-lung",x:1360,y:260}
+      // Figura frontal: columna izquierda, de arriba abajo.
+      {id:"body-neck",x:34,y:175,tx:365,ty:174,lane:145},
+      {id:"body-shoulder",x:34,y:245,tx:445,ty:220,lane:165},
+      {id:"body-chest",x:34,y:315,tx:365,ty:292,lane:185},
+      {id:"body-body",x:34,y:385,tx:365,ty:355,lane:205},
+      {id:"body-abdomen",x:34,y:455,tx:365,ty:410,lane:225},
+      {id:"body-belly",x:34,y:525,tx:365,ty:438,lane:245},
+      {id:"body-navel",x:34,y:595,tx:365,ty:463,lane:265},
+      {id:"body-waist",x:34,y:665,tx:365,ty:492,lane:285},
+      // Figura posterior y extremidades: columna central-derecha.
+      {id:"body-back",x:970,y:210,tx:770,ty:315,lane:925},
+      {id:"body-breast",x:970,y:285,tx:420,ty:310,lane:905},
+      {id:"body-muscle",x:970,y:360,tx:495,ty:365,lane:885},
+      {id:"body-hip",x:970,y:435,tx:420,ty:530,lane:865},
+      {id:"body-pelvis",x:970,y:510,tx:365,ty:565,lane:845},
+      {id:"body-bone",x:970,y:585,tx:365,ty:770,lane:825},
+      // Órganos: columna derecha, ordenados según su altura en la ilustración.
+      {id:"body-lung",x:1500,y:180,tx:1360,ty:260,lane:1470},
+      {id:"body-blood",x:1500,y:300,tx:1100,ty:220,lane:1450},
+      {id:"body-heart",x:1500,y:420,tx:1100,ty:300,lane:1430},
+      {id:"body-liver",x:1500,y:540,tx:1115,ty:500,lane:1410},
+      {id:"body-stomach",x:1500,y:660,tx:1360,ty:500,lane:1390},
+      {id:"body-kidney",x:1500,y:780,tx:1080,ty:760,lane:1370},
+      {id:"body-intestine",x:1500,y:900,tx:1360,ty:760,lane:1350}
     ];
     const selected = words.find(word => wordKey(word) === selectedWord);
     const selectedSpot = selected ? hotspots.find(spot => spot.id === selected.id) : null;
@@ -1369,11 +1389,16 @@ function renderBathroomScene(words) {
       const word = byId.get(spot.id);
       if (!word) return "";
       const active = selectedWord === wordKey(word);
+      const leader = '<path class="body-scene-arrow ' + (active ? "is-active" : "") +
+        '" d="M ' + spot.x + ' ' + spot.y + ' L ' + spot.lane + ' ' + spot.y +
+        ' L ' + spot.lane + ' ' + spot.ty + ' L ' + spot.tx + ' ' + spot.ty +
+        '" marker-end="url(#body-scene-arrowhead)"></path>';
       return '<g class="vocabulary-scene-hotspot ' + (active ? "is-selected" : "") +
         '" data-scene-word="' + escapeHTML(wordKey(word)) + '" role="button" tabindex="0" aria-label="' +
         escapeHTML(word.french + " — " + word.spanish) + '" aria-pressed="' + active + '">' +
-        '<circle class="scene-marker-halo" cx="' + spot.x + '" cy="' + spot.y + '" r="24"></circle>' +
-        '<circle class="scene-marker" cx="' + spot.x + '" cy="' + spot.y + '" r="19"></circle>' +
+        leader +
+        '<circle class="scene-marker-halo" cx="' + spot.x + '" cy="' + spot.y + '" r="23"></circle>' +
+        '<circle class="scene-marker" cx="' + spot.x + '" cy="' + spot.y + '" r="18"></circle>' +
         '<text x="' + spot.x + '" y="' + (spot.y + 5) + '" style="font-size:15px">' + (index + 1) + '</text></g>';
     }).join("");
     const sceneLegend = hotspots.map((spot,index) => {
@@ -1389,12 +1414,13 @@ function renderBathroomScene(words) {
       ? '<div class="vocabulary-scene-popover" style="--scene-x:' + (selectedSpot.x / 1536 * 100) + '%;--scene-y:' + (selectedSpot.y / 1024 * 100) + '%" role="status">' +
         '<button type="button" class="vocabulary-scene-popover-close" data-scene-close aria-label="Cerrar ficha">×</button>' +
         detailMarkup(selected) + '</div>'
-      : '<div class="vocabulary-scene-selection">Selecciona un número para consultar la parte del cuerpo o el órgano en francés.</div>';
-    return '<div class="vocabulary-scene-intro"><p>Selecciona un número de la imagen o un término de la columna.</p><span>' + words.length + ' partes del cuerpo</span></div>' +
+      : '<div class="vocabulary-scene-selection">Selecciona un número o un término de la columna para consultar su significado.</div>';
+    return '<div class="vocabulary-scene-intro"><p>Los números señalan cada zona mediante flechas. También puedes seleccionar un término de la columna.</p><span>' + words.length + ' partes del cuerpo</span></div>' +
       '<div class="vocabulary-scene-layout"><div class="vocabulary-scene-visual">' +
       '<div class="vocabulary-house-scene vocabulary-body-general-scene">' +
       '<img class="vocabulary-house-image" src="assets/images/cuerpo-interactivo.webp" alt="Ilustración anatómica educativa con dos figuras humanas vestidas, vistas de frente y de espaldas, y órganos internos representados a la derecha" width="1536" height="1024" loading="lazy" decoding="async">' +
       '<svg class="scene-hotspot-overlay" viewBox="0 0 1536 1024" preserveAspectRatio="none" role="group" aria-label="Partes del cuerpo y órganos">' +
+      '<defs><marker id="body-scene-arrowhead" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L6,3 z" fill="#0E5260"></path></marker></defs>' +
       svgHotspots + '</svg></div>' + floatingCard + '</div>' +
       '<aside class="vocabulary-scene-sidebar" aria-label="Vocabulario del cuerpo"><h3>Vocabulario <span>' + words.length + ' palabras</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
   }
