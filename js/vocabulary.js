@@ -1355,29 +1355,29 @@ function renderBathroomScene(words) {
 
   function renderBodyHandsFeetScene(words) {
     const byId = new Map(words.map(word => [word.id, word]));
-    // Coordenadas ajustadas a la nueva imagen: brazo superior, manos en la zona inferior
-    // y estudios del pie a la derecha. Cada llamada usa un tramo recto corto.
+    // Coordenadas sobre la imagen 1536 × 1024. Los números se colocan en zonas blancas
+    // próximas a cada estructura; cada línea termina en un punto pequeño y preciso.
     const hotspots = [
-      {id:"body-arm",x:120,y:175,tx:245,ty:265},
-      {id:"body-forearm",x:650,y:465,tx:650,ty:365},
-      {id:"body-elbow",x:285,y:500,tx:270,ty:430},
-      {id:"body-wrist",x:940,y:430,tx:955,ty:350},
-      {id:"body-hand",x:1040,y:100,tx:1150,ty:205},
-      {id:"body-palm",x:1430,y:250,tx:1300,ty:250},
-      {id:"body-hand-back",x:65,y:930,tx:205,ty:850},
-      {id:"body-finger",x:420,y:555,tx:345,ty:685},
-      {id:"body-thumb",x:35,y:680,tx:90,ty:755},
-      {id:"body-index-finger",x:125,y:520,tx:180,ty:610},
-      {id:"body-middle-finger",x:240,y:520,tx:255,ty:590},
-      {id:"body-ring-finger",x:345,y:550,tx:315,ty:635},
-      {id:"body-little-finger",x:435,y:760,tx:385,ty:735},
-      {id:"body-fingernail",x:165,y:550,tx:185,ty:570},
-      {id:"body-fist",x:735,y:740,tx:575,ty:770},
-      {id:"body-foot",x:1120,y:760,tx:930,ty:825},
-      {id:"body-sole",x:1490,y:790,tx:1360,ty:800},
-      {id:"body-heel",x:1485,y:970,tx:1370,ty:940},
-      {id:"body-toe",x:730,y:980,tx:810,ty:930},
-      {id:"body-foot-nail",x:1160,y:520,tx:1370,ty:575}
+      {id:"body-arm",x:95,y:115,tx:210,ty:185},
+      {id:"body-forearm",x:610,y:440,tx:650,ty:335},
+      {id:"body-elbow",x:85,y:405,tx:265,ty:390},
+      {id:"body-wrist",x:900,y:440,tx:985,ty:365},
+      {id:"body-hand",x:1450,y:425,tx:1380,ty:300},
+      {id:"body-palm",x:1110,y:440,tx:1160,ty:260},
+      {id:"body-hand-back",x:55,y:940,tx:210,ty:835},
+      {id:"body-finger",x:75,y:510,tx:205,ty:625},
+      {id:"body-thumb",x:40,y:660,tx:75,ty:730},
+      {id:"body-index-finger",x:145,y:485,tx:150,ty:565},
+      {id:"body-middle-finger",x:235,y:485,tx:225,ty:550},
+      {id:"body-ring-finger",x:325,y:495,tx:295,ty:565},
+      {id:"body-little-finger",x:405,y:600,tx:350,ty:635},
+      {id:"body-fingernail",x:185,y:505,tx:220,ty:525},
+      {id:"body-fist",x:740,y:680,tx:565,ty:755},
+      {id:"body-foot",x:755,y:535,tx:950,ty:800},
+      {id:"body-sole",x:1490,y:650,tx:1370,ty:785},
+      {id:"body-heel",x:1180,y:965,tx:1150,ty:900},
+      {id:"body-toe",x:750,y:975,tx:815,ty:945},
+      {id:"body-foot-nail",x:1485,y:505,tx:1360,ty:550}
     ];
     const selected = words.find(word => wordKey(word) === selectedWord);
     const selectedSpot = selected ? hotspots.find(spot => spot.id === selected.id) : null;
@@ -1386,16 +1386,16 @@ function renderBathroomScene(words) {
       if (!word) return "";
       const active = selectedWord === wordKey(word);
       const leader = '<path d="M ' + spot.x + ' ' + spot.y + ' L ' + spot.tx + ' ' + spot.ty +
-        '" fill="none" stroke="#0E5260" stroke-width="' + (active ? "3" : "2") +
+        '" fill="none" stroke="#0E5260" stroke-width="' + (active ? "2.8" : "1.8") +
         '" stroke-linecap="round" stroke-opacity="' + (active ? "1" : "0.78") + '"></path>' +
-        '<circle cx="' + spot.tx + '" cy="' + spot.ty + '" r="4" fill="#0E5260" stroke="#ECFEFF" stroke-width="1.5"></circle>';
+        '<circle cx="' + spot.tx + '" cy="' + spot.ty + '" r="3.5" fill="#0E5260" stroke="#ECFEFF" stroke-width="1.5"></circle>';
       return '<g class="vocabulary-scene-hotspot ' + (active ? "is-selected" : "") +
         '" data-scene-word="' + escapeHTML(wordKey(word)) + '" role="button" tabindex="0" aria-label="' +
         escapeHTML(word.french + " — " + word.spanish) + '" aria-pressed="' + active + '">' +
         leader +
-        '<circle class="scene-marker-halo" cx="' + spot.x + '" cy="' + spot.y + '" r="22"></circle>' +
-        '<circle class="scene-marker" cx="' + spot.x + '" cy="' + spot.y + '" r="17"></circle>' +
-        '<text x="' + spot.x + '" y="' + (spot.y + 5) + '" style="font-size:15px">' + (index + 1) + '</text></g>';
+        '<circle class="scene-marker-halo" cx="' + spot.x + '" cy="' + spot.y + '" r="21"></circle>' +
+        '<circle class="scene-marker" cx="' + spot.x + '" cy="' + spot.y + '" r="16"></circle>' +
+        '<text x="' + spot.x + '" y="' + (spot.y + 5) + '" style="font-size:14px">' + (index + 1) + '</text></g>';
     }).join("");
     const sceneLegend = hotspots.map((spot,index) => {
       const word = byId.get(spot.id);
@@ -1414,7 +1414,7 @@ function renderBathroomScene(words) {
     return '<div class="vocabulary-scene-intro"><p>Los números señalan las partes de brazos, manos y pies. También puedes seleccionar un término de la columna.</p><span>' + words.length + ' partes del cuerpo</span></div>' +
       '<div class="vocabulary-scene-layout"><div class="vocabulary-scene-visual">' +
       '<div class="vocabulary-house-scene vocabulary-body-scene vocabulary-body-limbs-scene">' +
-      '<img class="vocabulary-house-image" src="assets/images/manos-brazos-pies-interactivo.webp" alt="Brazo extendido con la palma hacia delante, manos en distintas posiciones y vistas del pie" width="1536" height="1024" loading="lazy" decoding="async">' +
+      '<img class="vocabulary-house-image" src="assets/images/manos-brazos-pies-interactivo.webp" alt="Brazo extendido con la palma hacia delante, mano abierta, puño y vistas del pie" width="1536" height="1024" loading="lazy" decoding="async">' +
       '<svg class="scene-hotspot-overlay" viewBox="0 0 1536 1024" preserveAspectRatio="none" role="group" aria-label="Partes de las manos, los brazos y los pies">' +
       svgHotspots + '</svg></div>' + floatingCard + '</div>' +
       '<aside class="vocabulary-scene-sidebar" aria-label="Vocabulario de manos, brazos y pies"><h3>Vocabulario <span>' + words.length + ' palabras</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
