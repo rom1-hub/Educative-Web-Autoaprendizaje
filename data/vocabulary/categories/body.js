@@ -33,7 +33,6 @@
           { id:'body-tongue', word:'langue', translation:'lengua', articleFr:'une', articleEs:'una' },
           { id:'body-chin', word:'menton', translation:'barbilla / mentón', articleFr:'un', articleEs:'una' },
           { id:'body-jaw', word:'mâchoire', translation:'mandíbula', articleFr:'une', articleEs:'una' },
-          { id:'body-beard', word:'barbe', translation:'barba', articleFr:'une', articleEs:'una' },
           { id:'body-skull', word:'crâne', translation:'cráneo', articleFr:'un', articleEs:'un' },
           { id:'body-nape', word:'nuque', translation:'nuca', articleFr:'une', articleEs:'una' },
           { id:'body-skin', word:'peau', translation:'piel', articleFr:'une', articleEs:'una' },
