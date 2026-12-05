@@ -1353,6 +1353,67 @@ function renderBathroomScene(words) {
 
 
 
+  function renderPersonScene(words) {
+    const byId = new Map(words.map(word => [word.id, word]));
+    // Composición 1536 × 1024: figuras individuales arriba y grupos abajo.
+    // Los números quedan en márgenes blancos y cada línea termina sobre la figura correspondiente.
+    const hotspots = [
+      {id:"person-person",x:45,y:250,tx:165,ty:235},
+      {id:"person-man",x:315,y:250,tx:205,ty:145},
+      {id:"person-woman",x:325,y:470,tx:455,ty:345},
+      {id:"person-child",x:585,y:90,tx:730,ty:195},
+      {id:"person-baby",x:865,y:440,tx:990,ty:320},
+      {id:"person-boy",x:855,y:95,tx:735,ty:145},
+      {id:"person-adult",x:510,y:555,tx:645,ty:640},
+      {id:"person-young-person",x:1465,y:105,tx:1285,ty:205},
+      {id:"person-elderly-person",x:55,y:570,tx:285,ty:655},
+      {id:"person-neighbor",x:515,y:910,tx:650,ty:655},
+      {id:"person-neighbor-female",x:900,y:910,tx:800,ty:650},
+      {id:"person-couple",x:1460,y:760,tx:1185,ty:700},
+      {id:"person-individual",x:1045,y:475,tx:1110,ty:625}
+    ];
+    const selected = words.find(word => wordKey(word) === selectedWord);
+    const selectedSpot = selected ? hotspots.find(spot => spot.id === selected.id) : null;
+    const svgHotspots = hotspots.map((spot,index) => {
+      const word = byId.get(spot.id);
+      if (!word) return "";
+      const active = selectedWord === wordKey(word);
+      const leader = '<path d="M ' + spot.x + ' ' + spot.y + ' L ' + spot.tx + ' ' + spot.ty +
+        '" fill="none" stroke="#0E5260" stroke-width="' + (active ? "2.8" : "1.8") +
+        '" stroke-linecap="round" stroke-opacity="' + (active ? "1" : "0.78") + '"></path>' +
+        '<circle cx="' + spot.tx + '" cy="' + spot.ty + '" r="3.5" fill="#0E5260" stroke="#ECFEFF" stroke-width="1.5"></circle>';
+      return '<g class="vocabulary-scene-hotspot ' + (active ? "is-selected" : "") +
+        '" data-scene-word="' + escapeHTML(wordKey(word)) + '" role="button" tabindex="0" aria-label="' +
+        escapeHTML(word.french + " — " + word.spanish) + '" aria-pressed="' + active + '">' +
+        leader +
+        '<circle class="scene-marker-halo" cx="' + spot.x + '" cy="' + spot.y + '" r="21"></circle>' +
+        '<circle class="scene-marker" cx="' + spot.x + '" cy="' + spot.y + '" r="16"></circle>' +
+        '<text x="' + spot.x + '" y="' + (spot.y + 5) + '" style="font-size:14px">' + (index + 1) + '</text></g>';
+    }).join("");
+    const sceneLegend = hotspots.map((spot,index) => {
+      const word = byId.get(spot.id);
+      if (!word) return "";
+      const active = selectedWord === wordKey(word);
+      return '<button type="button" class="vocabulary-scene-legend-item ' + (active ? "is-selected" : "") +
+        '" data-scene-word="' + escapeHTML(wordKey(word)) + '" aria-pressed="' + active + '">' +
+        '<span class="vocabulary-scene-legend-number">' + (index + 1) + '</span>' +
+        '<span><strong>' + escapeHTML(word.french) + '</strong><small>' + escapeHTML(word.spanish) + '</small></span></button>';
+    }).join("");
+    const floatingCard = selected && selectedSpot
+      ? '<div class="vocabulary-scene-popover" style="--scene-x:' + (selectedSpot.x / 1536 * 100) + '%;--scene-y:' + (selectedSpot.y / 1024 * 100) + '%" role="status">' +
+        '<button type="button" class="vocabulary-scene-popover-close" data-scene-close aria-label="Cerrar ficha">×</button>' +
+        detailMarkup(selected) + '</div>'
+      : '<div class="vocabulary-scene-selection">Selecciona un número de la imagen o un término de la columna para consultar su significado.</div>';
+    return '<div class="vocabulary-scene-intro"><p>Los números identifican personas y grupos de edad. También puedes seleccionar un término de la columna.</p><span>' + words.length + ' palabras</span></div>' +
+      '<div class="vocabulary-scene-layout"><div class="vocabulary-scene-visual">' +
+      '<div class="vocabulary-house-scene vocabulary-body-scene vocabulary-person-scene">' +
+      '<img class="vocabulary-house-image" src="assets/images/persona-interactivo.webp" alt="Composición de personas de distintas edades, personas adultas, mayores y parejas" width="1536" height="1024" loading="lazy" decoding="async">' +
+      '<svg class="scene-hotspot-overlay" viewBox="0 0 1536 1024" preserveAspectRatio="none" role="group" aria-label="Vocabulario de personas">' +
+      svgHotspots + '</svg></div>' + floatingCard + '</div>' +
+      '<aside class="vocabulary-scene-sidebar" aria-label="Vocabulario de personas"><h3>Vocabulario <span>' + words.length + ' palabras</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
+  }
+
+
   function renderBodyHandsFeetScene(words) {
     const byId = new Map(words.map(word => [word.id, word]));
     // Coordenadas sobre la imagen 1536 × 1024. Los números se colocan en zonas blancas
@@ -1557,6 +1618,10 @@ function renderBathroomScene(words) {
     if (subcategory.scene === "greetings-basic-hotspots") {
       const sceneHeading = '<div class="vocabulary-breadcrumb">Vocabulario <span>›</span> ' + escapeHTML(category.name) + ' <span>›</span> <strong>' + escapeHTML(subcategory.name) + '</strong></div><div class="vocabulary-heading"><div><h2>' + escapeHTML(subcategory.name) + '</h2><p>Descubre cómo saludar, conocer a alguien y dar la bienvenida en francés.</p></div><span class="vocabulary-count">' + words.length + ' expresiones</span></div>';
       return sceneHeading + renderGreetingsBasicScene(words);
+    }
+    if (subcategory.scene === "person-hotspots") {
+      const sceneHeading = '<div class="vocabulary-breadcrumb">Vocabulario <span>›</span> ' + escapeHTML(category.name) + ' <span>›</span> <strong>' + escapeHTML(subcategory.name) + '</strong></div><div class="vocabulary-heading"><div><h2>' + escapeHTML(subcategory.name) + '</h2><p>Identifica diferentes personas y grupos de edad en francés.</p></div><span class="vocabulary-count">' + words.length + ' palabras</span></div>';
+      return sceneHeading + renderPersonScene(words);
     }
     if (subcategory.scene === "body-hands-feet-hotspots") {
       const sceneHeading = '<div class="vocabulary-breadcrumb">Vocabulario <span>›</span> ' + escapeHTML(category.name) + ' <span>›</span> <strong>' + escapeHTML(subcategory.name) + '</strong></div><div class="vocabulary-heading"><div><h2>' + escapeHTML(subcategory.name) + '</h2><p>Identifica las partes de los brazos, las manos y los pies en francés.</p></div><span class="vocabulary-count">' + words.length + ' palabras</span></div>';
