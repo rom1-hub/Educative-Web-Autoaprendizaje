@@ -1353,6 +1353,84 @@ function renderBathroomScene(words) {
 
 
 
+  function renderBodyHandsFeetScene(words) {
+    const byId = new Map(words.map(word => [word.id, word]));
+    // Imagen 1536 × 1024: brazos y manos en el centro, estudios de mano a la izquierda y pies a la derecha.
+    // Los marcadores directos señalan zonas amplias; las llamadas laterales reservan espacio para los dedos.
+    const directMarkers = [
+      {id:"body-arm",x:505,y:365},
+      {id:"body-forearm",x:500,y:590},
+      {id:"body-elbow",x:470,y:455},
+      {id:"body-wrist",x:420,y:805},
+      {id:"body-hand",x:420,y:875},
+      {id:"body-fist",x:175,y:770},
+      {id:"body-foot",x:1320,y:300},
+      {id:"body-sole",x:1315,y:700},
+      {id:"body-heel",x:1315,y:875},
+      {id:"body-toe",x:1325,y:390}
+    ];
+    const leftCallouts = [
+      {id:"body-palm",x:100,y:555,tx:175,ty:300,side:"left"},
+      {id:"body-finger",x:100,y:410,tx:190,ty:175,side:"left"},
+      {id:"body-thumb",x:100,y:275,tx:75,ty:270,side:"left"},
+      {id:"body-index-finger",x:100,y:185,tx:245,ty:150,side:"left"},
+      {id:"body-middle-finger",x:100,y:95,tx:190,ty:115,side:"left"},
+      {id:"body-ring-finger",x:100,y:700,tx:145,ty:135,side:"left"},
+      {id:"body-little-finger",x:100,y:810,tx:100,ty:145,side:"left"},
+      {id:"body-fingernail",x:100,y:475,tx:205,ty:190,side:"left"}
+    ];
+    const rightCallouts = [
+      {id:"body-hand-back",x:1435,y:575,tx:1065,ty:860,side:"right"},
+      {id:"body-foot-nail",x:1435,y:185,tx:1355,ty:355,side:"right"}
+    ];
+    const hotspots = [...directMarkers, ...leftCallouts, ...rightCallouts].sort((a, b) =>
+      words.findIndex(word => word.id === a.id) - words.findIndex(word => word.id === b.id)
+    );
+    const selected = words.find(word => wordKey(word) === selectedWord);
+    const selectedSpot = selected ? hotspots.find(spot => spot.id === selected.id) : null;
+    const svgHotspots = hotspots.map((spot,index) => {
+      const word = byId.get(spot.id);
+      if (!word) return "";
+      const active = selectedWord === wordKey(word);
+      const isCallout = Number.isFinite(spot.tx) && Number.isFinite(spot.ty);
+      const elbowX = spot.side === "left" ? 285 : 1250;
+      const leader = isCallout
+        ? '<path d="M ' + spot.x + ' ' + spot.y + ' L ' + elbowX + ' ' + spot.y + ' L ' + spot.tx + ' ' + spot.ty +
+          '" fill="none" stroke="#0E5260" stroke-width="' + (active ? "3.5" : "2.5") + '" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="' + (active ? "1" : "0.82") + '"></path>' +
+          '<circle cx="' + spot.tx + '" cy="' + spot.ty + '" r="4.5" fill="#0E5260" stroke="#ECFEFF" stroke-width="2"></circle>'
+        : "";
+      return '<g class="vocabulary-scene-hotspot ' + (active ? "is-selected" : "") +
+        '" data-scene-word="' + escapeHTML(wordKey(word)) + '" role="button" tabindex="0" aria-label="' +
+        escapeHTML(word.french + " — " + word.spanish) + '" aria-pressed="' + active + '">' +
+        leader +
+        '<circle class="scene-marker-halo" cx="' + spot.x + '" cy="' + spot.y + '" r="' + (isCallout ? "22" : "25") + '"></circle>' +
+        '<circle class="scene-marker" cx="' + spot.x + '" cy="' + spot.y + '" r="' + (isCallout ? "17" : "20") + '"></circle>' +
+        '<text x="' + spot.x + '" y="' + (spot.y + 5) + '" style="font-size:15px">' + (index + 1) + '</text></g>';
+    }).join("");
+    const sceneLegend = hotspots.map((spot,index) => {
+      const word = byId.get(spot.id);
+      if (!word) return "";
+      const active = selectedWord === wordKey(word);
+      return '<button type="button" class="vocabulary-scene-legend-item ' + (active ? "is-selected" : "") +
+        '" data-scene-word="' + escapeHTML(wordKey(word)) + '" aria-pressed="' + active + '">' +
+        '<span class="vocabulary-scene-legend-number">' + (index + 1) + '</span>' +
+        '<span><strong>' + escapeHTML(word.french) + '</strong><small>' + escapeHTML(word.spanish) + '</small></span></button>';
+    }).join("");
+    const floatingCard = selected && selectedSpot
+      ? '<div class="vocabulary-scene-popover" style="--scene-x:' + (selectedSpot.x / 1536 * 100) + '%;--scene-y:' + (selectedSpot.y / 1024 * 100) + '%" role="status">' +
+        '<button type="button" class="vocabulary-scene-popover-close" data-scene-close aria-label="Cerrar ficha">×</button>' +
+        detailMarkup(selected) + '</div>'
+      : '<div class="vocabulary-scene-selection">Selecciona un número de la imagen o un término de la columna para consultar su significado.</div>';
+    return '<div class="vocabulary-scene-intro"><p>Los números señalan las partes de brazos, manos y pies. También puedes seleccionar un término de la columna.</p><span>' + words.length + ' partes del cuerpo</span></div>' +
+      '<div class="vocabulary-scene-layout"><div class="vocabulary-scene-visual">' +
+      '<div class="vocabulary-house-scene vocabulary-body-scene vocabulary-body-limbs-scene">' +
+      '<img class="vocabulary-house-image" src="assets/images/manos-brazos-pies-interactivo.webp" alt="Ilustración anatómica educativa de brazos, antebrazos, manos abiertas y en puño, y pies vistos desde arriba y desde la planta" width="1536" height="1024" loading="lazy" decoding="async">' +
+      '<svg class="scene-hotspot-overlay" viewBox="0 0 1536 1024" preserveAspectRatio="none" role="group" aria-label="Partes de las manos, los brazos y los pies">' +
+      svgHotspots + '</svg></div>' + floatingCard + '</div>' +
+      '<aside class="vocabulary-scene-sidebar" aria-label="Vocabulario de manos, brazos y pies"><h3>Vocabulario <span>' + words.length + ' palabras</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
+  }
+
+
   function renderBodyGeneralScene(words) {
     const byId = new Map(words.map(word => [word.id, word]));
     // Los números se distribuyen en los márgenes. Las líneas ortogonales terminan
@@ -1489,6 +1567,10 @@ function renderBathroomScene(words) {
     if (subcategory.scene === "greetings-basic-hotspots") {
       const sceneHeading = '<div class="vocabulary-breadcrumb">Vocabulario <span>›</span> ' + escapeHTML(category.name) + ' <span>›</span> <strong>' + escapeHTML(subcategory.name) + '</strong></div><div class="vocabulary-heading"><div><h2>' + escapeHTML(subcategory.name) + '</h2><p>Descubre cómo saludar, conocer a alguien y dar la bienvenida en francés.</p></div><span class="vocabulary-count">' + words.length + ' expresiones</span></div>';
       return sceneHeading + renderGreetingsBasicScene(words);
+    }
+    if (subcategory.scene === "body-hands-feet-hotspots") {
+      const sceneHeading = '<div class="vocabulary-breadcrumb">Vocabulario <span>›</span> ' + escapeHTML(category.name) + ' <span>›</span> <strong>' + escapeHTML(subcategory.name) + '</strong></div><div class="vocabulary-heading"><div><h2>' + escapeHTML(subcategory.name) + '</h2><p>Identifica las partes de los brazos, las manos y los pies en francés.</p></div><span class="vocabulary-count">' + words.length + ' palabras</span></div>';
+      return sceneHeading + renderBodyHandsFeetScene(words);
     }
     if (subcategory.scene === "body-general-hotspots") {
       const sceneHeading = '<div class="vocabulary-breadcrumb">Vocabulario <span>›</span> ' + escapeHTML(category.name) + ' <span>›</span> <strong>' + escapeHTML(subcategory.name) + '</strong></div><div class="vocabulary-heading"><div><h2>' + escapeHTML(subcategory.name) + '</h2><p>Identifica las principales partes del cuerpo y algunos órganos internos en francés.</p></div><span class="vocabulary-count">' + words.length + ' palabras</span></div>';
