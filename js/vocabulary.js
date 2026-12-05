@@ -1281,7 +1281,7 @@ function renderBathroomScene(words) {
       {id:"body-forehead",x:770,y:275},
       {id:"body-eye",x:680,y:435},
       {id:"body-nose",x:770,y:535},
-      {id:"body-cheek",x:602,y:557},
+      {id:"body-cheek",x:612,y:551},
       {id:"body-mouth",x:770,y:650},
       {id:"body-chin",x:770,y:755}
     ];
@@ -1300,7 +1300,7 @@ function renderBathroomScene(words) {
       {id:"body-face",x:1435,y:235,tx:980,ty:555,side:"right"},
       {id:"body-eyelid",x:1435,y:125,tx:881,ty:409,side:"right"},
       {id:"body-lip",x:1435,y:345,tx:770,ty:675,side:"right"},
-      {id:"body-tooth",x:1435,y:455,tx:1210,ty:750,side:"right"},
+      {id:"body-tooth",x:1435,y:455,tx:1210,ty:744,side:"right"},
       {id:"body-tongue",x:1435,y:565,tx:1210,ty:820,side:"right"},
       {id:"body-wrinkle",x:1435,y:675,tx:920,ty:455,side:"right"},
       {id:"body-throat",x:1435,y:785,tx:770,ty:855,side:"right"}
@@ -1349,7 +1349,7 @@ function renderBathroomScene(words) {
       '<img class="vocabulary-house-image" src="assets/images/cabeza-y-cara-sin-numeros.webp" alt="Retrato frontal sin números, con detalle circular de la boca abierta para identificar dientes y lengua" width="1536" height="1024" loading="lazy" decoding="async">' +
       '<svg class="scene-hotspot-overlay" viewBox="0 0 1536 1024" preserveAspectRatio="none" role="group" aria-label="Partes de la cabeza y la cara">' +
       svgHotspots + '</svg></div>' + floatingCard + '</div>' +
-      '<aside class="vocabulary-scene-sidebar" aria-label="Vocabulario de la cabeza y la cara"><h3>Vocabulario <span>24 palabras</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
+      '<aside class="vocabulary-scene-sidebar" aria-label="Vocabulario de la cabeza y la cara"><h3>Vocabulario <span>23 palabras</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
   }
 
   function renderBrowse() {
