@@ -1297,7 +1297,7 @@ function renderBathroomScene(words) {
     ];
     const rightCallouts = [
       {id:"body-face",x:1435,y:235,tx:980,ty:555,side:"right"},
-      {id:"body-eyelid",x:1435,y:125,tx:881,ty:404,side:"right"},
+      {id:"body-eyelid",x:1435,y:125,tx:881,ty:398,side:"right"},
       {id:"body-lip",x:1435,y:345,tx:770,ty:675,side:"right"},
       {id:"body-tooth",x:1435,y:455,tx:1210,ty:744,side:"right"},
       {id:"body-tongue",x:1435,y:565,tx:1210,ty:820,side:"right"},
