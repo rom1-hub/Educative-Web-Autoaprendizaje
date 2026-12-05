@@ -1392,7 +1392,10 @@ function renderBathroomScene(words) {
       const leader = '<path class="body-scene-arrow ' + (active ? "is-active" : "") +
         '" d="M ' + spot.x + ' ' + spot.y + ' L ' + spot.lane + ' ' + spot.y +
         ' L ' + spot.lane + ' ' + spot.ty + ' L ' + spot.tx + ' ' + spot.ty +
-        '" marker-end="url(#body-scene-arrowhead)"></path>';
+        '" fill="none" stroke="#0E5260" stroke-width="' + (active ? "3.5" : "2.5") +
+        '" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="' + (active ? "1" : "0.82") +
+        '"></path><circle cx="' + spot.tx + '" cy="' + spot.ty +
+        '" r="4.5" fill="#0E5260" stroke="#ECFEFF" stroke-width="2"></circle>';
       return '<g class="vocabulary-scene-hotspot ' + (active ? "is-selected" : "") +
         '" data-scene-word="' + escapeHTML(wordKey(word)) + '" role="button" tabindex="0" aria-label="' +
         escapeHTML(word.french + " — " + word.spanish) + '" aria-pressed="' + active + '">' +
@@ -1420,7 +1423,7 @@ function renderBathroomScene(words) {
       '<div class="vocabulary-house-scene vocabulary-body-general-scene">' +
       '<img class="vocabulary-house-image" src="assets/images/cuerpo-interactivo.webp" alt="Ilustración anatómica educativa con dos figuras humanas vestidas, vistas de frente y de espaldas, y órganos internos representados a la derecha" width="1536" height="1024" loading="lazy" decoding="async">' +
       '<svg class="scene-hotspot-overlay" viewBox="0 0 1536 1024" preserveAspectRatio="none" role="group" aria-label="Partes del cuerpo y órganos">' +
-      '<defs><marker id="body-scene-arrowhead" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L6,3 z" fill="#0E5260"></path></marker></defs>' +
+
       svgHotspots + '</svg></div>' + floatingCard + '</div>' +
       '<aside class="vocabulary-scene-sidebar" aria-label="Vocabulario del cuerpo"><h3>Vocabulario <span>' + words.length + ' palabras</span></h3><div class="vocabulary-scene-legend">' + sceneLegend + '</div></aside></div>';
   }
