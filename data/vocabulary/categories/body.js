@@ -70,6 +70,7 @@
       {
         id: 'body-hands-arms-feet',
         title: 'Manos, brazos y pies',
+        scene: 'body-hands-feet-hotspots',
         entries: [
           { id:'body-arm', word:'bras', translation:'brazo', articleFr:'un', articleEs:'un' },
           { id:'body-forearm', word:'avant-bras', translation:'antebrazo', articleFr:'un', articleEs:'un' },
