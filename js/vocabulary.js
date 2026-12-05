@@ -1275,36 +1275,35 @@ function renderBathroomScene(words) {
   function renderBodyHeadFaceScene(words) {
     const byId = new Map(words.map(word => [word.id, word]));
     // Die partes principales se marcan sobre el rostro; los detalles usan llamadas laterales.
-    // Diez marcadores sobre zonas amplias; catorce llamadas laterales para detalles.
+    // Marcadores sobre zonas claras y llamadas laterales para detalles; bigote eliminado porque no aparece en la imagen.
     const directMarkers = [
       {id:"body-hair",x:770,y:105},
       {id:"body-forehead",x:770,y:275},
-      {id:"body-eyebrow",x:640,y:365},
       {id:"body-eye",x:680,y:435},
-      {id:"body-ear",x:495,y:510},
       {id:"body-nose",x:770,y:535},
-      {id:"body-cheek",x:590,y:565},
-      {id:"body-face",x:960,y:555},
+      {id:"body-cheek",x:602,y:557},
       {id:"body-mouth",x:770,y:650},
       {id:"body-chin",x:770,y:755}
     ];
     const leftCallouts = [
-      {id:"body-head",x:100,y:120,tx:770,ty:175,side:"left"},
-      {id:"body-eyelash",x:100,y:245,tx:635,ty:430,side:"left"},
-      {id:"body-skin",x:100,y:370,tx:570,ty:580,side:"left"},
-      {id:"body-jaw",x:100,y:495,tx:680,ty:715,side:"left"},
-      {id:"body-beard",x:100,y:620,tx:760,ty:710,side:"left"},
-      {id:"body-skull",x:100,y:745,tx:790,ty:190,side:"left"},
-      {id:"body-nape",x:100,y:870,tx:1000,ty:805,side:"left"}
+      {id:"body-head",x:100,y:90,tx:770,ty:175,side:"left"},
+      {id:"body-eyebrow",x:100,y:195,tx:640,ty:365,side:"left"},
+      {id:"body-eyelash",x:100,y:300,tx:635,ty:430,side:"left"},
+      {id:"body-ear",x:100,y:405,tx:495,ty:510,side:"left"},
+      {id:"body-jaw",x:100,y:510,tx:680,ty:715,side:"left"},
+      {id:"body-beard",x:100,y:615,tx:760,ty:710,side:"left"},
+      {id:"body-skull",x:100,y:720,tx:790,ty:190,side:"left"},
+      {id:"body-nape",x:100,y:825,tx:940,ty:805,side:"left"},
+      {id:"body-skin",x:100,y:930,tx:570,ty:580,side:"left"}
     ];
     const rightCallouts = [
-      {id:"body-eyelid",x:1435,y:170,tx:875,ty:415,side:"right"},
-      {id:"body-wrinkle",x:1435,y:290,tx:920,ty:455,side:"right"},
-      {id:"body-moustache",x:1435,y:410,tx:770,ty:615,side:"right"},
-      {id:"body-lip",x:1435,y:530,tx:770,ty:675,side:"right"},
-      {id:"body-tooth",x:1435,y:650,tx:1210,ty:755,side:"right"},
-      {id:"body-tongue",x:1435,y:770,tx:1210,ty:820,side:"right"},
-      {id:"body-throat",x:1435,y:890,tx:770,ty:855,side:"right"}
+      {id:"body-face",x:1435,y:235,tx:980,ty:555,side:"right"},
+      {id:"body-eyelid",x:1435,y:125,tx:881,ty:409,side:"right"},
+      {id:"body-lip",x:1435,y:345,tx:770,ty:675,side:"right"},
+      {id:"body-tooth",x:1435,y:455,tx:1210,ty:750,side:"right"},
+      {id:"body-tongue",x:1435,y:565,tx:1210,ty:820,side:"right"},
+      {id:"body-wrinkle",x:1435,y:675,tx:920,ty:455,side:"right"},
+      {id:"body-throat",x:1435,y:785,tx:770,ty:855,side:"right"}
     ];
     const hotspots = [...directMarkers, ...leftCallouts, ...rightCallouts].sort((a, b) =>
       words.findIndex(word => word.id === a.id) - words.findIndex(word => word.id === b.id)
@@ -1344,7 +1343,7 @@ function renderBathroomScene(words) {
         '<button type="button" class="vocabulary-scene-popover-close" data-scene-close aria-label="Cerrar ficha">×</button>' +
         detailMarkup(selected) + '</div>'
       : '<div class="vocabulary-scene-selection">Selecciona un número para consultar la parte de la cabeza o la cara en francés.</div>';
-    return '<div class="vocabulary-scene-intro"><p>Selecciona un número del retrato o una palabra de la columna.</p><span>24 partes de la cabeza y la cara</span></div>' +
+    return '<div class="vocabulary-scene-intro"><p>Selecciona un número del retrato o una palabra de la columna.</p><span>' + words.length + ' partes de la cabeza y la cara</span></div>' +
       '<div class="vocabulary-scene-layout"><div class="vocabulary-scene-visual">' +
       '<div class="vocabulary-house-scene vocabulary-body-scene">' +
       '<img class="vocabulary-house-image" src="assets/images/cabeza-y-cara-sin-numeros.webp" alt="Retrato frontal sin números, con detalle circular de la boca abierta para identificar dientes y lengua" width="1536" height="1024" loading="lazy" decoding="async">' +
