@@ -1362,10 +1362,10 @@ function renderBathroomScene(words) {
       {id:"body-forearm",x:610,y:440,tx:650,ty:335},
       {id:"body-elbow",x:85,y:405,tx:265,ty:390},
       {id:"body-wrist",x:900,y:440,tx:985,ty:365},
-      {id:"body-hand",x:1450,y:425,tx:1380,ty:300},
+      {id:"body-hand",x:1460,y:445,tx:1220,ty:330},
       {id:"body-palm",x:1110,y:440,tx:1160,ty:260},
       {id:"body-hand-back",x:55,y:940,tx:210,ty:835},
-      {id:"body-finger",x:75,y:510,tx:205,ty:625},
+      {id:"body-finger",x:1480,y:145,tx:1375,ty:225},
       {id:"body-thumb",x:40,y:660,tx:75,ty:730},
       {id:"body-index-finger",x:145,y:485,tx:150,ty:565},
       {id:"body-middle-finger",x:235,y:485,tx:225,ty:550},
@@ -1377,7 +1377,7 @@ function renderBathroomScene(words) {
       {id:"body-sole",x:1490,y:650,tx:1370,ty:785},
       {id:"body-heel",x:1180,y:965,tx:1150,ty:900},
       {id:"body-toe",x:750,y:975,tx:815,ty:945},
-      {id:"body-foot-nail",x:1485,y:505,tx:1360,ty:550}
+      {id:"body-foot-nail",x:680,y:850,tx:765,ty:930}
     ];
     const selected = words.find(word => wordKey(word) === selectedWord);
     const selectedSpot = selected ? hotspots.find(spot => spot.id === selected.id) : null;
