@@ -2147,3 +2147,17 @@ a.grammar-search-result:hover { border-color:rgba(7,91,232,.35); background:#f8f
     padding: 1.1rem;
   }
 }
+
+
+/* Ajustes de especificidad frente a las reglas globales de coq-theme.css */
+body:not(.home-page) .grammar-etre-page .grammar-etre-content {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body:not(.home-page) .grammar-etre-page .grammar-etre-note {
+  border-color: rgba(14,116,144,.14);
+  border-left: 4px solid #0E7490;
+  background: linear-gradient(145deg,#F1FAFB 0%,#FFFFFF 100%);
+  box-shadow: 0 6px 20px rgba(4,63,76,.035);
+}
