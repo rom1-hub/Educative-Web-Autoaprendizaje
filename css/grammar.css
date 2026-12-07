@@ -1706,3 +1706,267 @@ a.grammar-search-result:hover { border-color:rgba(7,91,232,.35); background:#f8f
  .grammar-oir-table th,.grammar-oir-table td { padding: .58rem .65rem; }
 }
 
+
+
+/* ==========================================================
+   COQ · Lección A1: pronombres personales sujeto
+   Estilos aislados para mejorar lectura, ritmo y jerarquía.
+   ========================================================== */
+.grammar-pronouns-page .grammar-lesson-hero {
+  padding: clamp(3rem,6vw,5rem) 0 clamp(2.5rem,4vw,3.5rem);
+}
+.grammar-pronouns-page .grammar-lesson-hero .container {
+  max-width: 1180px;
+}
+.grammar-pronouns-page .grammar-lesson-hero h1 {
+  max-width: 820px;
+  margin: .9rem 0 1.15rem;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+}
+.grammar-pronouns-page .grammar-lesson-hero > .container > p {
+  max-width: 660px;
+  line-height: 1.75;
+}
+.grammar-pronouns-page .grammar-lesson-layout {
+  max-width: 1280px;
+  grid-template-columns: minmax(0,1fr) 248px;
+  gap: clamp(1.5rem,3.5vw,3.25rem);
+  padding-top: clamp(2rem,4vw,3.25rem);
+  padding-bottom: 5.5rem;
+}
+.grammar-pronouns-page .grammar-lesson-content {
+  display: grid;
+  gap: clamp(1.15rem,2.2vw,1.75rem);
+}
+.grammar-pronouns-page .grammar-lesson-section {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(1.45rem,3.2vw,2.6rem);
+  border: 1px solid rgba(14,116,144,.13);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 12px 36px rgba(4,63,76,.055);
+}
+.grammar-pronouns-page .grammar-lesson-section h2 {
+  margin: 0 0 1.5rem;
+  padding-bottom: 1.05rem;
+  border-bottom: 1px solid rgba(14,116,144,.14);
+  color: #042F3A;
+  font-size: clamp(1.45rem,2.6vw,2rem);
+  line-height: 1.22;
+  letter-spacing: -.025em;
+}
+.grammar-pronouns-page .grammar-lesson-section h3 {
+  margin: 2.1rem 0 .8rem;
+  color: #07566A;
+  font-size: clamp(1.08rem,1.8vw,1.2rem);
+  line-height: 1.35;
+}
+.grammar-pronouns-page .grammar-lesson-section h4 {
+  margin: 1.7rem 0 .7rem;
+  color: #0E7490;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.grammar-pronouns-page .grammar-lesson-section p {
+  max-width: 76ch;
+  margin: 0 0 1.15rem;
+  color: #315963;
+  font-size: .98rem;
+  line-height: 1.85;
+}
+.grammar-pronouns-page .grammar-lesson-section p:last-child {
+  margin-bottom: 0;
+}
+.grammar-pronouns-page .grammar-lesson-section ul,
+.grammar-pronouns-page .grammar-lesson-section ol {
+  display: grid;
+  gap: .7rem;
+  margin: .8rem 0 1.35rem;
+  padding-left: 1.35rem;
+  color: #315963;
+  line-height: 1.75;
+}
+.grammar-pronouns-page .grammar-example-grid {
+  gap: .9rem;
+  margin: 1.15rem 0 1.45rem;
+}
+.grammar-pronouns-page .grammar-example {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: 92px;
+  gap: .35rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid rgba(14,116,144,.15);
+  border-radius: 14px;
+  background: linear-gradient(145deg,#F4FCFD 0%,#FFFFFF 100%);
+  box-shadow: 0 5px 18px rgba(4,63,76,.035);
+}
+.grammar-pronouns-page .grammar-example strong {
+  margin: 0;
+  color: #0E7490;
+  font-size: 1.04rem;
+  line-height: 1.45;
+}
+.grammar-pronouns-page .grammar-example span {
+  color: #527781;
+  font-size: .9rem;
+  line-height: 1.6;
+}
+.grammar-pronouns-page .grammar-table-wrap {
+  margin: 1.25rem 0 1.5rem;
+  border: 1px solid rgba(14,116,144,.16);
+  border-radius: 15px;
+  box-shadow: 0 7px 22px rgba(4,63,76,.04);
+}
+.grammar-pronouns-page .grammar-table {
+  min-width: 500px;
+}
+.grammar-pronouns-page .grammar-table th,
+.grammar-pronouns-page .grammar-table td {
+  padding: .95rem 1.1rem;
+  line-height: 1.55;
+}
+.grammar-pronouns-page .grammar-table thead th {
+  background: #07566A;
+  color: #ECFEFF;
+  font-size: .78rem;
+  letter-spacing: .025em;
+}
+.grammar-pronouns-page .grammar-table tbody td {
+  color: #315963;
+  font-size: .91rem;
+}
+.grammar-pronouns-page .grammar-table tbody td:first-child {
+  color: #0E7490;
+}
+.grammar-pronouns-page .grammar-table tbody tr:nth-child(even) {
+  background: #F3FBFC;
+}
+.grammar-pronouns-page .grammar-note {
+  margin: 1.3rem 0 1.45rem;
+  padding: 1.1rem 1.3rem;
+  border: 1px solid rgba(14,116,144,.12);
+  border-left: 4px solid #0E7490;
+  border-radius: 0 14px 14px 0;
+  background: #EAF9FB;
+  color: #244F59;
+  font-size: .93rem;
+  line-height: 1.75;
+}
+.grammar-pronouns-page .grammar-lesson-aside {
+  top: 6.75rem;
+  gap: 1rem;
+}
+.grammar-pronouns-page .grammar-aside-card {
+  padding: 1.35rem;
+  border: 1px solid rgba(14,116,144,.14);
+  border-radius: 17px;
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 10px 28px rgba(4,63,76,.045);
+}
+.grammar-pronouns-page .grammar-aside-card h2 {
+  margin-bottom: .9rem;
+  color: #07566A;
+  font-size: 1rem;
+}
+.grammar-pronouns-page .grammar-aside-card ul {
+  display: grid;
+  gap: .55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.grammar-pronouns-page .grammar-aside-card li {
+  margin: 0;
+}
+.grammar-pronouns-page .grammar-aside-card a {
+  display: block;
+  padding: .45rem .6rem;
+  border-radius: 8px;
+  color: #315963;
+  font-size: .84rem;
+  line-height: 1.45;
+  text-decoration: none;
+  transition: background .18s ease,color .18s ease;
+}
+.grammar-pronouns-page .grammar-aside-card a:hover {
+  background: #EAF9FB;
+  color: #0E7490;
+}
+.grammar-pronouns-page .grammar-aside-card p {
+  margin: 0;
+  color: #527781;
+  font-size: .88rem;
+  line-height: 1.7;
+}
+.grammar-pronouns-page .grammar-lesson-end {
+  margin-top: .25rem;
+  padding: 1.35rem 1.5rem;
+  border: 1px solid rgba(14,116,144,.14);
+  border-radius: 16px;
+  background: rgba(255,255,255,.72);
+}
+.grammar-pronouns-page .grammar-lesson-end p {
+  color: #527781;
+}
+@media (max-width: 900px) {
+  .grammar-pronouns-page .grammar-lesson-layout {
+    grid-template-columns: minmax(0,1fr) 220px;
+    gap: 1.25rem;
+  }
+}
+@media (max-width: 760px) {
+  .grammar-pronouns-page .grammar-lesson-layout {
+    grid-template-columns: 1fr;
+    padding-top: 1.5rem;
+  }
+  .grammar-pronouns-page .grammar-lesson-aside {
+    position: static;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+@media (max-width: 560px) {
+  .grammar-pronouns-page .grammar-lesson-hero {
+    padding: 2.25rem 0 2rem;
+  }
+  .grammar-pronouns-page .grammar-lesson-layout {
+    padding-bottom: 3.5rem;
+  }
+  .grammar-pronouns-page .grammar-lesson-content {
+    gap: 1rem;
+  }
+  .grammar-pronouns-page .grammar-lesson-section {
+    padding: 1.25rem 1.1rem;
+    border-radius: 16px;
+  }
+  .grammar-pronouns-page .grammar-lesson-section h2 {
+    margin-bottom: 1.2rem;
+    padding-bottom: .85rem;
+  }
+  .grammar-pronouns-page .grammar-lesson-section h3 {
+    margin-top: 1.7rem;
+  }
+  .grammar-pronouns-page .grammar-example-grid,
+  .grammar-pronouns-page .grammar-lesson-aside {
+    grid-template-columns: 1fr;
+  }
+  .grammar-pronouns-page .grammar-example {
+    min-height: 0;
+    padding: 1rem;
+  }
+  .grammar-pronouns-page .grammar-table th,
+  .grammar-pronouns-page .grammar-table td {
+    padding: .75rem .8rem;
+  }
+  .grammar-pronouns-page .grammar-note {
+    padding: 1rem;
+  }
+  .grammar-pronouns-page .grammar-lesson-end {
+    align-items: stretch;
+    padding: 1.1rem;
+  }
+}
