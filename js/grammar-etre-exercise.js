@@ -24,6 +24,7 @@
   let questionIndex = 0;
   let attempt = 0;
   let results = [];
+  let firstAttemptAnswer = "";
   let phase = "answer";
   let transitionTimer = null;
 
@@ -143,6 +144,7 @@
     if (transitionTimer) window.clearTimeout(transitionTimer);
     questionIndex += 1;
     attempt = 0;
+    firstAttemptAnswer = "";
     phase = "answer";
     if (questionIndex >= QUESTION_COUNT) renderResults();
     else renderQuestion();
@@ -182,6 +184,7 @@
     }
 
     if (attempt === 0 && !correct) {
+      firstAttemptAnswer = answer;
       attempt = 1;
       phase = "retry";
       renderQuestion();
@@ -189,12 +192,12 @@
     }
 
     if (attempt === 1 && correct) {
-      showCorrectAndAdvance(results.length ? "" : "", answer, 0.5);
+      showCorrectAndAdvance(firstAttemptAnswer, answer, 0.5);
       return;
     }
 
     // El segundo error vale cero. Se exige escribir la forma correcta para desbloquear.
-    recordAnswer("", answer, 0);
+    recordAnswer(firstAttemptAnswer, answer, 0);
     phase = "must-correct";
     renderQuestion();
   }
@@ -257,6 +260,7 @@
     questions = createQuestions();
     questionIndex = 0;
     attempt = 0;
+    firstAttemptAnswer = "";
     results = [];
     phase = "answer";
     renderQuestion();
