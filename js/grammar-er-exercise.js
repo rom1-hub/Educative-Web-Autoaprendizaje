@@ -54,6 +54,15 @@
     return verb.slice(0, -2) + ENDINGS[subject];
   }
 
+  // "Je" se elide ante una vocal o una h muda.
+  const H_MUET_VERBS = new Set(["habiter", "habiller"]);
+
+  function displaySubject(subject, verb) {
+    const startsWithVowel = /^[aeiouyàâäéèêëîïôöùûü]/i.test(verb);
+    const startsWithMuteH = H_MUET_VERBS.has(verb);
+    return subject === "je" && (startsWithVowel || startsWithMuteH) ? "j’" : subject;
+  }
+
   function createQuestions() {
     // Cada sesión utiliza 20 verbos diferentes de un banco de 50.
     // Los nueve pronombres aparecen al menos dos veces.
@@ -118,7 +127,7 @@
         <div class="er-exercise-prompt" aria-label="Conjuga el verbo">
           <div class="er-exercise-prompt-item">
             <span class="er-exercise-prompt-label">Sujeto</span>
-            <strong class="er-exercise-subject">${escapeHTML(question.subject)}</strong>
+            <strong class="er-exercise-subject">${escapeHTML(displaySubject(question.subject, question.verb))}</strong>
           </div>
           <div class="er-exercise-prompt-item">
             <span class="er-exercise-prompt-label">Verbo en infinitivo</span>
@@ -270,7 +279,7 @@
                 ${results.map((item, index) => `
                   <tr>
                     <td>${index + 1}</td>
-                    <td><strong>${escapeHTML(item.subject)}</strong></td>
+                    <td><strong>${escapeHTML(displaySubject(item.subject, item.verb))}</strong></td>
                     <td lang="fr">${escapeHTML(item.verb)}</td>
                     <td>${item.firstAnswer ? escapeHTML(item.firstAnswer) : "—"}</td>
                     <td>${item.secondAnswer ? escapeHTML(item.secondAnswer) : "—"}</td>
