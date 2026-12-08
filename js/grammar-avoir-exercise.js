@@ -6,7 +6,7 @@
   if (!root) return;
 
   const SUBJECTS = [
-    { subject: "je", answer: "ai" },
+    { subject: "j’", answer: "ai" },
     { subject: "tu", answer: "as" },
     { subject: "il", answer: "a" },
     { subject: "elle", answer: "a" },
