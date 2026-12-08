@@ -2496,6 +2496,9 @@ body:not(.home-page) .grammar-avoir-page .grammar-avoir-note {
   color: #527781;
   font-size: .9rem;
 }
+.grammar-er-page .grammar-er-elision {
+  margin-top: 1.5rem;
+}
 .grammar-er-page .grammar-er-endings {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
