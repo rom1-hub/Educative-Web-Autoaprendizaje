@@ -53,27 +53,41 @@
   gap: clamp(.65rem,3vw,1rem);
   margin-bottom: .85rem;
 }
-.grammar-er-page .er-exercise-subject,
-.grammar-er-page .er-exercise-verb {
-  display: grid;
-  place-items: center;
+.grammar-er-page .er-exercise-prompt-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .35rem;
   min-width: 0;
   min-height: 4.15rem;
-  padding: .65rem .8rem;
+  padding: .7rem .9rem;
   border: 1px solid rgba(14,116,144,.17);
   border-radius: 13px;
   background: #EAF8FA;
+}
+.grammar-er-page .er-exercise-prompt-item:last-child {
+  border-color: rgba(14,116,144,.13);
+  background: #fff;
+}
+.grammar-er-page .er-exercise-prompt-label {
+  color: #66828A;
+  font-size: .68rem;
+  font-weight: 750;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+.grammar-er-page .er-exercise-subject,
+.grammar-er-page .er-exercise-verb {
+  display: block;
+  min-width: 0;
   color: #07566A;
   font-size: clamp(1.35rem,4vw,1.9rem);
   font-weight: 850;
   letter-spacing: -.035em;
+  line-height: 1.25;
   overflow-wrap: anywhere;
 }
-.grammar-er-page .er-exercise-verb {
-  border-color: rgba(14,116,144,.13);
-  background: #fff;
-  color: #0E7490;
-}
+.grammar-er-page .er-exercise-verb { color: #0E7490; }
 .grammar-er-page .er-exercise-input-wrap { display: block; min-width: 0; }
 .grammar-er-page .er-exercise-input {
   display: block;
@@ -285,8 +299,7 @@
 @media (max-width: 560px) {
   .grammar-er-page #grammar-er-exercise { padding: 1rem .8rem; }
   .grammar-er-page .er-exercise-prompt { grid-template-columns: 76px minmax(0,1fr); gap: .65rem; }
-  .grammar-er-page .er-exercise-subject,
-  .grammar-er-page .er-exercise-verb,
+  .grammar-er-page .er-exercise-prompt-item,
   .grammar-er-page .er-exercise-input { min-height: 3.65rem; }
   .grammar-er-page .er-exercise-input { padding: .65rem .75rem; font-size: 1.05rem; }
   .grammar-er-page .er-exercise-topline { font-size: .74rem; }
