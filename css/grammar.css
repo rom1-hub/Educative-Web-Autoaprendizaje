@@ -2369,9 +2369,9 @@ body:not(.home-page) .grammar-avoir-page .grammar-avoir-note {
   line-height: 1.08;
   letter-spacing: -.035em;
 }
-.grammar-er-page .grammar-er-hero > .container > p {
+body:not(.home-page) .grammar-er-page .grammar-er-hero > .container > p {
   max-width: 660px;
-  color: #315963;
+  color: #ECFEFF;
   font-size: 1.05rem;
   font-weight: 400;
   line-height: 1.75;
