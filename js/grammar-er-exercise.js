@@ -52,11 +52,6 @@
     return verb.slice(0, -2) + ENDINGS[subject];
   }
 
-  function displaySubject(subject, verb) {
-    if (subject === "je" && /^[aeiouyàâäéèêëîïôöùûüÿh]/i.test(verb)) return "j’";
-    return subject;
-  }
-
   function createQuestions() {
     // Cada sesión utiliza 20 verbos diferentes de un banco de 40.
     // Los nueve pronombres aparecen al menos dos veces.
@@ -71,7 +66,6 @@
       const subject = subjectAssignments[index];
       return {
         subject,
-        displaySubject: displaySubject(subject, verb),
         verb,
         answer: conjugate(verb, subject)
       };
@@ -120,8 +114,14 @@
       </div>
       <div class="er-exercise-question">
         <div class="er-exercise-prompt" aria-label="Conjuga el verbo">
-          <span class="er-exercise-subject">${escapeHTML(question.displaySubject)}</span>
-          <span class="er-exercise-verb" lang="fr">${escapeHTML(question.verb)}</span>
+          <div class="er-exercise-prompt-item">
+            <span class="er-exercise-prompt-label">Sujeto</span>
+            <strong class="er-exercise-subject">${escapeHTML(question.subject)}</strong>
+          </div>
+          <div class="er-exercise-prompt-item">
+            <span class="er-exercise-prompt-label">Verbo en infinitivo</span>
+            <strong class="er-exercise-verb" lang="fr">${escapeHTML(question.verb)}</strong>
+          </div>
         </div>
         <label class="er-exercise-input-wrap">
           <span class="sr-only">Escribe la forma conjugada del verbo</span>
@@ -161,7 +161,7 @@
   function recordAnswer(firstAnswer, secondAnswer, points) {
     const question = currentQuestion();
     results.push({
-      subject: question.displaySubject,
+      subject: question.subject,
       verb: question.verb,
       firstAnswer,
       secondAnswer,
