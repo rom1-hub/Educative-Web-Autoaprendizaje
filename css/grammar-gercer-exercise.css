@@ -15,7 +15,7 @@
   line-height: 1.7;
 }
 .grammar-gercer-page .gercer-exercise-instructions strong { color: #07566A; }
-.grammar-gercer-page #grammar-gercgercer-exercise {
+.grammar-gercer-page #grammar-gercer-exercise {
   padding: clamp(1rem,3vw,1.65rem);
   border: 1px solid rgba(14,116,144,.16);
   border-radius: 17px;
@@ -267,8 +267,8 @@
 .grammar-gercer-page .gercer-exercise-review-table td strong { color: #0E7490; }
 .grammar-gercer-page .gercer-exercise-review-table tr:last-child td { border-bottom: 0; }
 .grammar-gercer-page .gercer-exercise-restart { margin-top: 1.5rem; }
-.grammar-gercer-page .grammar-gercgercer-exercises-heading { scroll-margin-top: 2rem; }
-.grammar-gercer-page .grammar-gercgercer-exercises-link {
+.grammar-gercer-page .grammar-gercer-exercises-heading { scroll-margin-top: 2rem; }
+.grammar-gercer-page .grammar-gercer-exercises-link {
   display: inline-flex;
   align-items: center;
   gap: .45rem;
@@ -283,7 +283,7 @@
   text-decoration: none;
   transition: background .16s ease,border-color .16s ease;
 }
-.grammar-gercer-page .grammar-gercgercer-exercises-link:hover { border-color: #0E7490; background: #EAF8FA; }
+.grammar-gercer-page .grammar-gercer-exercises-link:hover { border-color: #0E7490; background: #EAF8FA; }
 .grammar-gercer-page #ejercicios { scroll-margin-top: 1.5rem; }
 .grammar-gercer-page .sr-only {
   position: absolute;
@@ -297,7 +297,7 @@
   border: 0;
 }
 @media (max-width: 560px) {
-  .grammar-gercer-page #grammar-gercgercer-exercise { padding: 1rem .8rem; }
+  .grammar-gercer-page #grammar-gercer-exercise { padding: 1rem .8rem; }
   .grammar-gercer-page .gercer-exercise-prompt { grid-template-columns: 76px minmax(0,1fr); gap: .65rem; }
   .grammar-gercer-page .gercer-exercise-prompt-item,
   .grammar-gercer-page .gercer-exercise-input { min-height: 3.65rem; }
@@ -311,9 +311,9 @@
   .grammar-gercer-page .gercer-exercise-continue { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .grammar-gercer-page #grammar-gercgercer-exercise *,
-  .grammar-gercer-page #grammar-gercgercer-exercise *::before,
-  .grammar-gercer-page #grammar-gercgercer-exercise *::after { transition: none !important; }
+  .grammar-gercer-page #grammar-gercer-exercise *,
+  .grammar-gercer-page #grammar-gercer-exercise *::before,
+  .grammar-gercer-page #grammar-gercer-exercise *::after { transition: none !important; }
 }
 
 /* Pestañas para seleccionar el banco de verbos */
