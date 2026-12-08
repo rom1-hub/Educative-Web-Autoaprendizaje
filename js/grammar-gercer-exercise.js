@@ -41,7 +41,7 @@
   function conjugate(verb, subject, bank) {
     const stem = verb.slice(0, -2);
     if (subject === "nous" && bank === "ger") return stem + "eons";
-    if (subject === "nous" && bank === "cer") return stem + "çons";
+    if (subject === "nous" && bank === "cer") return verb.slice(0, -3) + "çons";
     return stem + ENDINGS[subject];
   }
 
