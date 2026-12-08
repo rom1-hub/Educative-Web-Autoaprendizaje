@@ -14,7 +14,9 @@
     "visiter", "préparer", "présenter", "expliquer", "utiliser",
     "fermer", "montrer", "raconter", "dessiner", "téléphoner",
     "déjeuner", "dîner", "laver", "couper", "voler",
-    "gagner", "continuer", "terminer", "décider", "refuser"
+    "gagner", "continuer", "terminer", "décider", "refuser",
+    "cuisiner", "apporter", "emprunter", "habiller", "inviter",
+    "manquer", "oublier", "quitter", "rencontrer", "souhaiter"
   ];
   const ENDINGS = {
     je: "e",
@@ -53,7 +55,7 @@
   }
 
   function createQuestions() {
-    // Cada sesión utiliza 20 verbos diferentes de un banco de 40.
+    // Cada sesión utiliza 20 verbos diferentes de un banco de 50.
     // Los nueve pronombres aparecen al menos dos veces.
     const selectedVerbs = shuffle(VERBS).slice(0, QUESTION_COUNT);
     const subjectAssignments = shuffle([
