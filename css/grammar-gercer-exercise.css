@@ -1,0 +1,385 @@
+/* COQ · Ejercicio interactivo de verbos en -GER y -CER */
+.grammar-gercer-page .gercer-exercise-intro {
+  margin: 0 0 1.35rem;
+  color: #315963;
+  line-height: 1.8;
+}
+.grammar-gercer-page .gercer-exercise-instructions {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid rgba(14,116,144,.13);
+  border-left: 4px solid #0E7490;
+  border-radius: 0 13px 13px 0;
+  background: #F1FAFB;
+  color: #315963;
+  line-height: 1.7;
+}
+.grammar-gercer-page .gercer-exercise-instructions strong { color: #07566A; }
+.grammar-gercer-page #grammar-gercgercer-exercise {
+  padding: clamp(1rem,3vw,1.65rem);
+  border: 1px solid rgba(14,116,144,.16);
+  border-radius: 17px;
+  background: linear-gradient(145deg,#F7FCFD 0%,#FFFFFF 75%);
+  box-shadow: 0 9px 28px rgba(4,63,76,.045);
+}
+.grammar-gercer-page .gercer-exercise-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: .7rem;
+  color: #527781;
+  font-size: .82rem;
+  font-weight: 750;
+}
+.grammar-gercer-page .gercer-exercise-progress {
+  height: 7px;
+  overflow: hidden;
+  margin-bottom: clamp(1.5rem,4vw,2.35rem);
+  border-radius: 999px;
+  background: #E4F0F2;
+}
+.grammar-gercer-page .gercer-exercise-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg,#0E7490,#36A6B7);
+  transition: width .25s ease;
+}
+.grammar-gercer-page .gercer-exercise-question { max-width: 620px; margin: 0 auto; }
+.grammar-gercer-page .gercer-exercise-prompt {
+  display: grid;
+  grid-template-columns: minmax(76px,.7fr) minmax(0,1.3fr);
+  gap: clamp(.65rem,3vw,1rem);
+  margin-bottom: .85rem;
+}
+.grammar-gercer-page .gercer-exercise-prompt-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .35rem;
+  min-width: 0;
+  min-height: 4.15rem;
+  padding: .7rem .9rem;
+  border: 1px solid rgba(14,116,144,.17);
+  border-radius: 13px;
+  background: #EAF8FA;
+}
+.grammar-gercer-page .gercer-exercise-prompt-item:last-child {
+  border-color: rgba(14,116,144,.13);
+  background: #fff;
+}
+.grammar-gercer-page .gercer-exercise-prompt-label {
+  color: #66828A;
+  font-size: .68rem;
+  font-weight: 750;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+.grammar-gercer-page .gercer-exercise-subject,
+.grammar-gercer-page .gercer-exercise-verb {
+  display: block;
+  min-width: 0;
+  color: #07566A;
+  font-size: clamp(1.35rem,4vw,1.9rem);
+  font-weight: 850;
+  letter-spacing: -.035em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.grammar-gercer-page .gercer-exercise-verb { color: #0E7490; }
+.grammar-gercer-page .gercer-exercise-input-wrap { display: block; min-width: 0; }
+.grammar-gercer-page .gercer-exercise-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 4.15rem;
+  padding: .75rem 1rem;
+  border: 1.5px solid #B8D7DC;
+  border-radius: 13px;
+  outline: none;
+  background: #fff;
+  color: #123E49;
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 650;
+  transition: border-color .18s ease,box-shadow .18s ease;
+}
+.grammar-gercer-page .gercer-exercise-input::placeholder { color: #9BAEB2; font-size: .95rem; font-weight: 450; }
+.grammar-gercer-page .gercer-exercise-input:focus {
+  border-color: #0E7490;
+  box-shadow: 0 0 0 4px rgba(14,116,144,.11);
+}
+.grammar-gercer-page .gercer-exercise-input[aria-invalid="true"] { border-color: #D65A57; }
+.grammar-gercer-page .gercer-exercise-input:disabled { background: #F2F7F8; opacity: .8; }
+.grammar-gercer-page .gercer-exercise-instruction {
+  margin: .8rem 0 1.15rem;
+  color: #66828A;
+  font-size: .82rem;
+  text-align: center;
+}
+.grammar-gercer-page .gercer-exercise-accent-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .55rem .85rem;
+  margin: 0 0 1.35rem;
+}
+.grammar-gercer-page .gercer-exercise-accent-area > span {
+  color: #66828A;
+  font-size: .75rem;
+  font-weight: 700;
+}
+.grammar-gercer-page .gercer-exercise-accent-keys { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; }
+.grammar-gercer-page .gercer-accent-key {
+  display: grid;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  padding: 0;
+  border: 1px solid rgba(14,116,144,.18);
+  border-radius: 8px;
+  background: #fff;
+  color: #0E7490;
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background .16s ease,border-color .16s ease,transform .16s ease;
+}
+.grammar-gercer-page .gercer-accent-key:hover {
+  transform: translateY(-1px);
+  border-color: #0E7490;
+  background: #EAF8FA;
+}
+.grammar-gercer-page .gercer-accent-key:focus-visible,
+.grammar-gercer-page .gercer-exercise-check:focus-visible,
+.grammar-gercer-page .gercer-exercise-continue:focus-visible,
+.grammar-gercer-page .gercer-exercise-restart:focus-visible {
+  outline: 3px solid rgba(14,116,144,.25);
+  outline-offset: 2px;
+}
+.grammar-gercer-page .gercer-exercise-feedback {
+  min-height: 1.5rem;
+  margin: 0 0 .9rem;
+  color: #527781;
+  font-size: .92rem;
+  font-weight: 700;
+  text-align: center;
+}
+.grammar-gercer-page .gercer-exercise-feedback.is-error { color: #B54745; }
+.grammar-gercer-page .gercer-exercise-feedback.is-success { color: #16805D; }
+.grammar-gercer-page .gercer-exercise-required {
+  margin: -.35rem 0 1rem;
+  color: #8C4C35;
+  font-size: .84rem;
+  text-align: center;
+}
+.grammar-gercer-page .gercer-exercise-actions { display: flex; justify-content: center; gap: .7rem; }
+.grammar-gercer-page .gercer-exercise-check,
+.grammar-gercer-page .gercer-exercise-continue,
+.grammar-gercer-page .gercer-exercise-restart {
+  min-height: 2.9rem;
+  padding: .75rem 1.25rem;
+  border: 1px solid #0E7490;
+  border-radius: 10px;
+  background: #0E7490;
+  color: #fff;
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background .16s ease,border-color .16s ease,opacity .16s ease;
+}
+.grammar-gercer-page .gercer-exercise-check:hover,
+.grammar-gercer-page .gercer-exercise-continue:hover,
+.grammar-gercer-page .gercer-exercise-restart:hover { border-color: #07566A; background: #07566A; }
+.grammar-gercer-page .gercer-exercise-check:disabled,
+.grammar-gercer-page .gercer-exercise-continue:disabled { opacity: .42; cursor: not-allowed; }
+.grammar-gercer-page .gercer-exercise-continue[hidden] { display: none; }
+.grammar-gercer-page .gercer-exercise-results { text-align: center; }
+.grammar-gercer-page .gercer-exercise-kicker {
+  color: #0E7490;
+  font-size: .75rem;
+  font-weight: 850;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.grammar-gercer-page .gercer-exercise-results h3 {
+  margin: .45rem 0 .35rem;
+  color: #042F3A;
+  font-size: clamp(1.35rem,3vw,1.8rem);
+}
+.grammar-gercer-page .gercer-exercise-final-score {
+  margin-top: .8rem;
+  color: #0E7490;
+  font-size: clamp(2.8rem,8vw,4.1rem);
+  font-weight: 850;
+  letter-spacing: -.06em;
+  line-height: 1.1;
+}
+.grammar-gercer-page .gercer-exercise-final-score span {
+  margin-left: .2rem;
+  color: #78949A;
+  font-size: .42em;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+.grammar-gercer-page .gercer-exercise-score-caption { margin: .35rem 0 1.35rem; color: #66828A; font-size: .85rem; }
+.grammar-gercer-page .gercer-exercise-stats {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: .65rem;
+  margin: 0 auto 1.6rem;
+  max-width: 620px;
+}
+.grammar-gercer-page .gercer-exercise-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  padding: .85rem .55rem;
+  border: 1px solid rgba(14,116,144,.13);
+  border-radius: 11px;
+  background: #fff;
+}
+.grammar-gercer-page .gercer-exercise-stats strong { color: #07566A; font-size: 1.45rem; }
+.grammar-gercer-page .gercer-exercise-stats span { color: #66828A; font-size: .72rem; line-height: 1.4; }
+.grammar-gercer-page .gercer-exercise-review { margin-top: 1.4rem; text-align: left; }
+.grammar-gercer-page .gercer-exercise-review h4 { margin: 0 0 .8rem; color: #07566A; font-size: 1rem; }
+.grammar-gercer-page .gercer-exercise-review-table-wrap {
+  overflow-x: auto;
+  border: 1px solid rgba(14,116,144,.15);
+  border-radius: 11px;
+  background: #fff;
+}
+.grammar-gercer-page .gercer-exercise-review-table { width: 100%; min-width: 760px; border-collapse: collapse; }
+.grammar-gercer-page .gercer-exercise-review-table th,
+.grammar-gercer-page .gercer-exercise-review-table td {
+  padding: .65rem .75rem;
+  border-bottom: 1px solid #E8F0F1;
+  color: #315963;
+  font-size: .8rem;
+  text-align: left;
+  white-space: nowrap;
+}
+.grammar-gercer-page .gercer-exercise-review-table th { background: #07566A; color: #ECFEFF; font-size: .72rem; }
+.grammar-gercer-page .gercer-exercise-review-table td strong { color: #0E7490; }
+.grammar-gercer-page .gercer-exercise-review-table tr:last-child td { border-bottom: 0; }
+.grammar-gercer-page .gercer-exercise-restart { margin-top: 1.5rem; }
+.grammar-gercer-page .grammar-gercgercer-exercises-heading { scroll-margin-top: 2rem; }
+.grammar-gercer-page .grammar-gercgercer-exercises-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin-top: 1rem;
+  padding: .65rem .95rem;
+  border: 1px solid rgba(14,116,144,.22);
+  border-radius: 999px;
+  background: #fff;
+  color: #07566A;
+  font-size: .83rem;
+  font-weight: 750;
+  text-decoration: none;
+  transition: background .16s ease,border-color .16s ease;
+}
+.grammar-gercer-page .grammar-gercgercer-exercises-link:hover { border-color: #0E7490; background: #EAF8FA; }
+.grammar-gercer-page #ejercicios { scroll-margin-top: 1.5rem; }
+.grammar-gercer-page .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 560px) {
+  .grammar-gercer-page #grammar-gercgercer-exercise { padding: 1rem .8rem; }
+  .grammar-gercer-page .gercer-exercise-prompt { grid-template-columns: 76px minmax(0,1fr); gap: .65rem; }
+  .grammar-gercer-page .gercer-exercise-prompt-item,
+  .grammar-gercer-page .gercer-exercise-input { min-height: 3.65rem; }
+  .grammar-gercer-page .gercer-exercise-input { padding: .65rem .75rem; font-size: 1.05rem; }
+  .grammar-gercer-page .gercer-exercise-topline { font-size: .74rem; }
+  .grammar-gercer-page .gercer-exercise-stats { gap: .4rem; }
+  .grammar-gercer-page .gercer-exercise-stats > div { padding: .7rem .35rem; }
+  .grammar-gercer-page .gercer-exercise-stats span { font-size: .66rem; }
+  .grammar-gercer-page .gercer-exercise-actions { flex-direction: column; }
+  .grammar-gercer-page .gercer-exercise-check,
+  .grammar-gercer-page .gercer-exercise-continue { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grammar-gercer-page #grammar-gercgercer-exercise *,
+  .grammar-gercer-page #grammar-gercgercer-exercise *::before,
+  .grammar-gercer-page #grammar-gercgercer-exercise *::after { transition: none !important; }
+}
+
+/* Pestañas para seleccionar el banco de verbos */
+.grammar-gercer-page .gercer-exercise-tabs {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .55rem;
+  margin: 0 0 .85rem;
+}
+.grammar-gercer-page .gercer-exercise-tab {
+  min-height: 3.1rem;
+  padding: .75rem 1rem;
+  border: 1px solid rgba(14,116,144,.2);
+  border-radius: 12px;
+  background: #fff;
+  color: #07566A;
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background .16s ease,border-color .16s ease,color .16s ease;
+}
+.grammar-gercer-page .gercer-exercise-tab.is-active,
+.grammar-gercer-page .gercer-exercise-tab[aria-selected="true"] {
+  border-color: #0E7490;
+  background: #0E7490;
+  color: #fff;
+}
+.grammar-gercer-page .gercer-exercise-tab:focus-visible {
+  outline: 3px solid rgba(14,116,144,.25);
+  outline-offset: 2px;
+}
+.grammar-gercer-page .gercer-exercise-tab:disabled { opacity: .55; cursor: not-allowed; }
+.grammar-gercer-page .gercer-exercise-intro {
+  margin: 0 0 1.35rem;
+  color: #315963;
+  line-height: 1.8;
+}
+.grammar-gercer-page .gercer-exercise-instructions {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid rgba(14,116,144,.13);
+  border-left: 4px solid #0E7490;
+  border-radius: 0 13px 13px 0;
+  background: #F1FAFB;
+  color: #315963;
+  line-height: 1.7;
+}
+.grammar-gercer-page .gercer-exercise-instructions strong { color: #07566A; }
+.grammar-gercer-page .grammar-gercer-exercises-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin-top: 1rem;
+  padding: .65rem .95rem;
+  border: 1px solid rgba(14,116,144,.22);
+  border-radius: 999px;
+  background: #fff;
+  color: #07566A;
+  font-size: .83rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+.grammar-gercer-page .grammar-gercer-exercises-link:hover { border-color: #0E7490; background: #EAF8FA; }
+.grammar-gercer-page #ejercicios { scroll-margin-top: 1.5rem; }
+@media (max-width: 560px) {
+  .grammar-gercer-page .gercer-exercise-tabs { gap: .4rem; }
+  .grammar-gercer-page .gercer-exercise-tab { padding: .7rem .45rem; font-size: .82rem; }
+}
