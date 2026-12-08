@@ -126,7 +126,8 @@
     `;
 
     const input = $(".etre-exercise-input");
-    input?.focus();
+    // Mantiene el foco para facilitar la escritura sin desplazar la página.
+    input?.focus({ preventScroll: true });
     if (phase === "must-correct") updateRequiredState();
   }
 
