@@ -1,0 +1,148 @@
+/* COQ · Presentación vertical de la lección de pronombres sujeto */
+.coq-pronoun-reels {
+  padding: clamp(2.75rem,6vw,5rem) 0;
+  margin-top: clamp(2.5rem,5vw,4rem);
+  background: linear-gradient(180deg,#EAF7F9 0%,#F7FCFD 100%);
+  border-top: 1px solid rgba(14,116,144,.14);
+}
+.coq-pronoun-reels .container { max-width: 1040px; }
+.coq-pronoun-reels-heading { max-width: 760px; margin: 0 auto 1.6rem; text-align: center; }
+.coq-pronoun-reels-heading .eyebrow { color: #0E7490; }
+.coq-pronoun-reels-heading h2 {
+  margin: .55rem 0 .7rem;
+  color: #063B49;
+  font-size: clamp(1.65rem,3.5vw,2.5rem);
+  line-height: 1.15;
+  letter-spacing: -.03em;
+}
+.coq-pronoun-reels-heading p { margin: 0; color: #527781; line-height: 1.7; }
+.coq-pronoun-reels-shell {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: clamp(.85rem,2vw,1.25rem);
+  border: 1px solid rgba(14,116,144,.18);
+  border-radius: 24px;
+  background: #073B49;
+  box-shadow: 0 22px 55px rgba(4,63,76,.15);
+}
+.coq-pronoun-reels-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .15rem .25rem .85rem;
+  color: #ECFEFF;
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.coq-pronoun-reels-count { color: #A9D5DC; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.coq-pronoun-reels-progress { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; margin-bottom: .85rem; }
+.coq-pronoun-reels-progress span { height: 4px; overflow: hidden; border-radius: 99px; background: rgba(236,254,255,.23); }
+.coq-pronoun-reels-progress span.is-complete { background: #FB7185; }
+.coq-pronoun-reels-viewport {
+  position: relative;
+  height: min(72svh,760px);
+  min-height: 470px;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  border-radius: 17px;
+  background: #F4FBFC;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.coq-pronoun-reels-viewport::-webkit-scrollbar { display: none; }
+.coq-pronoun-reel-slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%;
+  padding: clamp(1.4rem,4vw,3rem);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background: #F4FBFC;
+}
+.coq-pronoun-reel-slide:nth-child(even) { background: #FFFFFF; }
+.coq-pronoun-reel-kicker {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin-bottom: 1.15rem;
+  color: #0E7490;
+  font-size: .72rem;
+  font-weight: 850;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.coq-pronoun-reel-kicker::before { width: 22px; height: 3px; border-radius: 99px; background: #FB7185; content: ""; }
+.coq-pronoun-reel-content { width: 100%; min-width: 0; }
+.coq-pronoun-reel-content > :first-child { margin-top: 0; }
+.coq-pronoun-reel-content > :last-child { margin-bottom: 0; }
+.coq-pronoun-reel-content h2,
+.coq-pronoun-reel-content h3,
+.coq-pronoun-reel-content h4 { color: #063B49; line-height: 1.25; }
+.coq-pronoun-reel-content h2 { margin: 0 0 1.1rem; font-size: clamp(1.45rem,3vw,2.15rem); letter-spacing: -.025em; }
+.coq-pronoun-reel-content h3 { margin: .2rem 0 .8rem; font-size: clamp(1.2rem,2.5vw,1.55rem); }
+.coq-pronoun-reel-content h4 { margin: .15rem 0 .7rem; font-size: 1.08rem; }
+.coq-pronoun-reel-content p,
+.coq-pronoun-reel-content li { color: #315963; font-size: clamp(.96rem,1.8vw,1.08rem); line-height: 1.8; }
+.coq-pronoun-reel-content p { margin: 0 0 1rem; }
+.coq-pronoun-reel-content ul,
+.coq-pronoun-reel-content ol { display: grid; gap: .6rem; margin: .7rem 0 1rem; padding-left: 1.35rem; }
+.coq-pronoun-reel-content .grammar-table-wrap { max-width: 100%; margin: .9rem 0 1.1rem; overflow-x: auto; border-radius: 12px; }
+.coq-pronoun-reel-content .grammar-table { min-width: 430px; }
+.coq-pronoun-reel-content .grammar-table th,
+.coq-pronoun-reel-content .grammar-table td { padding: .75rem .85rem; font-size: .9rem; }
+.coq-pronoun-reel-content .grammar-example-grid { gap: .7rem; margin: .9rem 0; }
+.coq-pronoun-reel-content .grammar-example { padding: 1rem 1.1rem; }
+.coq-pronoun-reel-content .grammar-note { margin: .9rem 0 0; padding: 1rem 1.15rem; }
+.coq-pronoun-reels-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  padding: .9rem .15rem .1rem;
+}
+.coq-pronoun-reels-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 44px;
+  padding: .65rem 1rem;
+  border: 1px solid rgba(236,254,255,.28);
+  border-radius: 999px;
+  background: transparent;
+  color: #ECFEFF;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background .18s ease,opacity .18s ease,transform .18s ease;
+}
+.coq-pronoun-reels-controls button:hover:not(:disabled) { transform: translateY(-1px); background: rgba(236,254,255,.12); }
+.coq-pronoun-reels-controls button:disabled { opacity: .35; cursor: not-allowed; }
+.coq-pronoun-reels-controls button[data-reel-next] { border-color: #FB7185; background: #FB7185; color: #321C27; }
+.coq-pronoun-reels-controls button[data-reel-next]:hover:not(:disabled) { background: #FF8798; }
+.coq-pronoun-reels-hint { margin: .75rem 0 0; color: #B8DDE2; font-size: .78rem; text-align: center; }
+.coq-pronoun-reels .grammar-lesson-end { margin: 0; }
+.coq-pronoun-reels .grammar-lesson-end p { margin: 0 0 .75rem; }
+@media (max-width: 600px) {
+  .coq-pronoun-reels { padding: 2.5rem 0; }
+  .coq-pronoun-reels .container { padding-inline: .75rem; }
+  .coq-pronoun-reels-shell { padding: .65rem; border-radius: 18px; }
+  .coq-pronoun-reels-viewport { height: 70svh; min-height: 430px; border-radius: 13px; }
+  .coq-pronoun-reel-slide { justify-content: flex-start; padding: 1.25rem 1.05rem; }
+  .coq-pronoun-reel-kicker { margin-bottom: .9rem; }
+  .coq-pronoun-reel-content p,
+  .coq-pronoun-reel-content li { font-size: .96rem; line-height: 1.7; }
+  .coq-pronoun-reel-content .grammar-table th,
+  .coq-pronoun-reel-content .grammar-table td { padding: .65rem .7rem; }
+  .coq-pronoun-reels-controls button { min-height: 42px; padding: .6rem .8rem; font-size: .84rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .coq-pronoun-reels-viewport { scroll-behavior: auto; }
+  .coq-pronoun-reels-controls button { transition: none; }
+}
