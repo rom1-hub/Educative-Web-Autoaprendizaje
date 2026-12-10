@@ -58,7 +58,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 100%;
+  min-height: min(72svh,760px);
   padding: clamp(1.4rem,4vw,3rem);
   scroll-snap-align: start;
   scroll-snap-stop: always;
@@ -134,7 +134,7 @@
   .coq-pronoun-reels .container { padding-inline: .75rem; }
   .coq-pronoun-reels-shell { padding: .65rem; border-radius: 18px; }
   .coq-pronoun-reels-viewport { height: 70svh; min-height: 430px; border-radius: 13px; }
-  .coq-pronoun-reel-slide { justify-content: flex-start; padding: 1.25rem 1.05rem; }
+  .coq-pronoun-reel-slide { justify-content: flex-start; min-height: max(70svh,430px); padding: 1.25rem 1.05rem; }
   .coq-pronoun-reel-kicker { margin-bottom: .9rem; }
   .coq-pronoun-reel-content p,
   .coq-pronoun-reel-content li { font-size: .96rem; line-height: 1.7; }
